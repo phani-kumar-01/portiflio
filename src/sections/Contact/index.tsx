@@ -22,15 +22,44 @@ export function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          style={{ textAlign: 'center', marginBottom: '44px' }}
+          style={{ textAlign: 'center', marginBottom: '32px' }}
         >
-          <div className="section-label">— get in touch</div>
+          <div className="section-label">— GET IN TOUCH</div>
           <h2 className="section-heading" style={{ fontSize: 'clamp(36px, 5.5vw, 64px)' }}>
             Let's Connect
           </h2>
         </motion.div>
 
-        {/* 1. Top 3 Info Cards (Email, Phone, Location) - exactly as reference */}
+        {/* Internship & Opportunities Availability Banner */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          style={{ maxWidth: 720, margin: '0 auto 36px', textAlign: 'center' }}
+        >
+          <div
+            style={{
+              padding: '16px 24px',
+              background: 'var(--yellow-bg)',
+              border: '1.5px solid var(--ink)',
+              borderRadius: '4px',
+              boxShadow: 'var(--shadow-sm)',
+            }}
+          >
+            <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
+              ✦ AVAILABILITY STATUS ✦
+            </div>
+            <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--ink)', fontFamily: 'var(--font-sketch)', marginBottom: '4px' }}>
+              OPEN TO: Software Engineering Internships · AI / Full-Stack Collaborations
+            </div>
+            <div style={{ fontSize: '13px', color: 'var(--ink-mid)' }}>
+              Currently a 3rd-year IT student at Sasi Institute of Technology & Engineering. Ready for summer 2026 roles & projects.
+            </div>
+          </div>
+        </motion.div>
+
+        {/* 1. Top 3 Info Cards (Email, Phone, Location) */}
         <div
           style={{
             display: 'grid',
@@ -164,13 +193,11 @@ export function ContactSection() {
           transition={{ duration: 0.45, delay: 0.2 }}
           style={{ position: 'relative', marginBottom: '48px' }}
         >
-          {/* Arrow pointing to connect panel */}
           <div style={{ position: 'absolute', left: '-32px', top: '40%', opacity: 0.4, display: 'none' }} className="lg:block">
             <ArrowCurved size={40} color="var(--ink)" />
           </div>
 
-          <SketchCard padding=" clamp(28px, 4vw, 40px) 24px" shadow="md" className="relative text-center">
-            {/* Star in top-right */}
+          <SketchCard padding="clamp(28px, 4vw, 40px) 24px" shadow="md" className="relative text-center">
             <div style={{ position: 'absolute', top: 14, right: 18, opacity: 0.6 }}>
               <Star4Point size={24} color="var(--ink)" />
             </div>
@@ -191,7 +218,7 @@ export function ContactSection() {
               <WavyUnderline width={140} color="var(--yellow)" />
             </div>
 
-            {/* 3 Social Buttons (GitHub, LinkedIn, LeetCode) */}
+            {/* 3 Social Buttons */}
             <div className="flex items-center justify-center gap-8 md:gap-14 flex-wrap">
               {/* GitHub */}
               <a
@@ -313,7 +340,7 @@ export function ContactSection() {
           </SketchCard>
         </motion.div>
 
-        {/* 3. Call to Action Callout & Big Button */}
+        {/* 3. Call to Action Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -333,20 +360,36 @@ export function ContactSection() {
             >
               passionate developer
             </span>{' '}
-            to join your team?
+            to join your engineering team?
           </p>
 
-          <SketchButton
-            variant="primary"
-            href={SOCIAL_LINKS.email}
-            style={{
-              padding: '14px 34px',
-              fontSize: '15px',
-              boxShadow: '6px 6px 0px var(--ink)',
-            }}
-          >
-            SEND ME AN EMAIL ✉
-          </SketchButton>
+          <div className="flex items-center gap-4 flex-wrap justify-center">
+            <SketchButton
+              variant="primary"
+              href={SOCIAL_LINKS.email}
+              style={{
+                padding: '14px 30px',
+                fontSize: '15px',
+                boxShadow: '5px 5px 0px var(--ink)',
+              }}
+            >
+              SEND ME AN EMAIL ✉
+            </SketchButton>
+
+            <SketchButton
+              variant="yellow"
+              href={SOCIAL_LINKS.resume}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                padding: '14px 30px',
+                fontSize: '15px',
+                boxShadow: '5px 5px 0px var(--ink)',
+              }}
+            >
+              DOWNLOAD RESUME 📄 ↗
+            </SketchButton>
+          </div>
         </motion.div>
 
         {/* 4. Footer Line */}

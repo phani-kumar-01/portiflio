@@ -12,6 +12,7 @@ import { SkillsSection } from '@/sections/Skills'
 import { JourneySection } from '@/sections/Journey'
 import { ExperimentsSection } from '@/sections/Experiments'
 import { BeyondSection } from '@/sections/Beyond'
+import { GithubCodeSection } from '@/sections/GithubCode'
 import { ContactSection } from '@/sections/Contact'
 
 const VAINIDetailPage = lazy(() =>
@@ -69,6 +70,7 @@ function PortfolioLayout() {
           <JourneySection />
           <ExperimentsSection />
           <BeyondSection />
+          <GithubCodeSection />
           <ContactSection />
         </main>
       </div>

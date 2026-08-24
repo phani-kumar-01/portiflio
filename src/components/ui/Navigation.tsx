@@ -4,7 +4,6 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { InkUnderline } from '@/components/ui/Doodles'
 import { SOCIAL_LINKS, PROFILE_INFO } from '@/config/socials'
 import { getAssetUrl } from '@/utils/asset'
-import { initRandomTheme } from '@/utils/theme'
 
 const NAV_ITEMS = [
   { label: 'Home',       id: 'home' },
@@ -165,28 +164,28 @@ export function Navigation() {
 
           <div style={{ height: '20px', width: '1px', background: 'var(--ink-light)', opacity: 0.5 }} />
 
-          {/* Social Links & Dynamic Theme Palette Shuffle Button */}
+          {/* Action Links & Resume CTA */}
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => initRandomTheme()}
-              title="Shuffle Color Theme (Blue, Green, Red, Orange, Purple, Yellow)"
+            <a
+              href={SOCIAL_LINKS.resume}
+              target="_blank"
+              rel="noreferrer"
+              title="Download Resume"
               style={{
-                fontSize: '14px',
+                fontSize: '13px',
                 fontWeight: 700,
-                padding: '4px 8px',
+                fontFamily: 'var(--font-sketch)',
+                padding: '4px 12px',
                 border: '1.5px solid var(--ink)',
                 borderRadius: '3px',
                 background: 'var(--yellow)',
                 color: 'var(--ink)',
                 boxShadow: '2px 2px 0px var(--ink)',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
+                textDecoration: 'none',
               }}
             >
-              🎨 <span style={{ fontFamily: 'var(--font-sketch)', fontSize: '13px' }}>Theme</span>
-            </button>
+              📄 Resume ↗
+            </a>
             <a
               href={SOCIAL_LINKS.github}
               target="_blank"
@@ -345,8 +344,10 @@ export function Navigation() {
               </div>
 
               <div className="flex gap-2 mt-2 flex-wrap">
-                <button
-                  onClick={() => initRandomTheme()}
+                <a
+                  href={SOCIAL_LINKS.resume}
+                  target="_blank"
+                  rel="noreferrer"
                   style={{
                     fontSize: '12px',
                     fontWeight: 700,
@@ -357,11 +358,11 @@ export function Navigation() {
                     background: 'var(--yellow)',
                     color: 'var(--ink)',
                     boxShadow: '2px 2px 0px var(--ink)',
-                    cursor: 'pointer',
+                    textDecoration: 'none',
                   }}
                 >
-                  🎨 Shuffle Theme
-                </button>
+                  📄 Resume ↗
+                </a>
                 <a
                   href={SOCIAL_LINKS.github}
                   target="_blank"

@@ -3,6 +3,14 @@ import { SketchCard } from '@/components/ui/SketchCard'
 import { TapeStrip, Star4Point } from '@/components/ui/Doodles'
 import { getAssetUrl } from '@/utils/asset'
 
+const WHAT_I_CARE_ABOUT = [
+  'Building real projects instead of just studying theory',
+  'Understanding systems under the hood (OS, memory, I/O)',
+  'Making software practical and offline-first',
+  'Learning deeply through hands-on debugging',
+  'Keeping creative work (3D/media) alongside engineering',
+]
+
 export function AboutSection() {
   return (
     <section
@@ -15,7 +23,6 @@ export function AboutSection() {
         position: 'relative',
       }}
     >
-      {/* Decorative sparkle */}
       <div style={{ position: 'absolute', top: '20px', right: '10%', opacity: 0.3 }} className="anim-float">
         <Star4Point size={24} color="var(--ink)" />
       </div>
@@ -29,25 +36,24 @@ export function AboutSection() {
           transition={{ duration: 0.4 }}
           style={{ marginBottom: '40px' }}
         >
-          <div className="section-label">— about me</div>
+          <div className="section-label">— ABOUT ME</div>
           <h2 className="section-heading">About Phani</h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
           {/* Main Statement Card (8 cols) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-8"
+            className="lg:col-span-8 flex flex-col gap-6"
           >
             <SketchCard
               padding="clamp(28px, 4vw, 44px)"
               rotate={-0.3}
               shadow="md"
             >
-              {/* Tape strip at top */}
               <div style={{ position: 'absolute', top: -11, left: 30, zIndex: 5 }}>
                 <TapeStrip width={90} height={20} angle={-3} color="rgba(254, 240, 138, 0.9)" />
               </div>
@@ -85,8 +91,33 @@ export function AboutSection() {
                   fontFamily: 'var(--font-body)',
                 }}
               >
-                My technical work centers around local AI inference (speech recognition & on-device LLMs), full-stack web applications, Linux environments, and 3D visual production.
+                My technical work centers around local AI inference (speech recognition & on-device LLMs), full-stack web applications (Java & Python), Linux environments, and 3D visual production.
               </p>
+            </SketchCard>
+
+            {/* "What I Care About" Card */}
+            <SketchCard padding="28px" shadow="sm" rotate={0.4}>
+              <div
+                style={{
+                  fontFamily: 'var(--font-sketch)',
+                  fontSize: '14px',
+                  fontWeight: 700,
+                  color: 'var(--ink-light)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  marginBottom: '14px',
+                }}
+              >
+                ✦ WHAT I CARE ABOUT
+              </div>
+              <ul className="flex flex-col gap-2.5 m-0 p-0" style={{ listStyle: 'none' }}>
+                {WHAT_I_CARE_ABOUT.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <span style={{ color: 'var(--yellow-dark)', fontWeight: 'bold' }}>✓</span>
+                    <span style={{ fontSize: '15px', color: 'var(--ink)', fontWeight: 500 }}>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </SketchCard>
           </motion.div>
 
@@ -119,7 +150,7 @@ export function AboutSection() {
                 />
               </div>
               <div style={{ textAlign: 'center', fontFamily: 'var(--font-sketch)', fontSize: '14px', color: 'var(--ink-mid)' }}>
-                ✦ Phani @ Desk — College Workspace
+                ✦ Phani @ Workspace
               </div>
             </SketchCard>
 
@@ -135,11 +166,11 @@ export function AboutSection() {
                   marginBottom: '12px',
                 }}
               >
-                ACADEMIC & DETAILS
+                ACADEMIC PROFILE
               </div>
 
               <div style={{ marginBottom: '18px' }}>
-                <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '2px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '2px' }}>
                   HEMANTH NAGA VENKATA PHANIKUMAR
                 </div>
                 <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--ink)', marginBottom: '2px' }}>
@@ -165,10 +196,10 @@ export function AboutSection() {
 
                 <div>
                   <div style={{ fontSize: '11px', color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>
-                    FOCUS AREAS
+                    PRIMARY INTERESTS
                   </div>
                   <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)' }}>
-                    Local AI · Web & APIs · 3D Media
+                    Local AI Speech · Enterprise Java · Linux Systems
                   </div>
                 </div>
               </div>
