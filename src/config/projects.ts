@@ -10,6 +10,7 @@ export interface ProjectInfo {
   status: 'BUILT' | 'BUILDING' | 'CONCEPT' | 'EXPERIMENTAL'
   id: string
   route: string
+  image: string
   githubUrl?: string
   liveUrl?: string
   highlights: string[]
@@ -29,7 +30,8 @@ export const PROJECTS_DATA: ProjectInfo[] = [
     status: 'BUILT',
     id: 'vaani',
     route: '/projects/vaani',
-    githubUrl: 'https://github.com',
+    image: '/projects/vaani_preview.png',
+    githubUrl: 'https://github.com/phani-kumar-01',
     highlights: [
       'Sub-800ms end-to-end voice loop on modern x86 CPU',
       'Zero audio egress — 100% air-gapped local pipeline',
@@ -54,7 +56,8 @@ export const PROJECTS_DATA: ProjectInfo[] = [
     status: 'CONCEPT',
     id: 'ai-exam',
     route: '/projects/ai-exam',
-    githubUrl: 'https://github.com',
+    image: '/projects/ai_exam_preview.png',
+    githubUrl: 'https://github.com/phani-kumar-01',
     highlights: [
       'Skew-correction and grid extraction for lined paper',
       'Step-by-step mathematical reasoning verification',
@@ -79,7 +82,8 @@ export const PROJECTS_DATA: ProjectInfo[] = [
     status: 'BUILDING',
     id: 'clipvault',
     route: '/projects/clipvault',
-    githubUrl: 'https://github.com',
+    image: '/projects/clipvault_preview.png',
+    githubUrl: 'https://github.com/phani-kumar-01',
     highlights: [
       'FFmpeg automated proxy generation and thumbnail extraction',
       'Local vector embedding index for semantic clip search',
@@ -104,7 +108,8 @@ export const PROJECTS_DATA: ProjectInfo[] = [
     status: 'BUILT',
     id: 'complaint-system',
     route: '/projects/complaint-system',
-    githubUrl: 'https://github.com',
+    image: '/projects/complaint_system_preview.png',
+    githubUrl: 'https://github.com/phani-kumar-01',
     highlights: [
       'Strict MVC separation with DAO layer and connection pooling',
       'Role-based authentication filters and SQL injection defense',
@@ -129,7 +134,8 @@ export const PROJECTS_DATA: ProjectInfo[] = [
     status: 'BUILT',
     id: 'expense-tracker',
     route: '/projects/expense-tracker',
-    githubUrl: 'https://github.com',
+    image: '/projects/expense_tracker_preview.png',
+    githubUrl: 'https://github.com/phani-kumar-01',
     highlights: [
       'Normalized relational schema with foreign key constraints',
       'Server-side savings calculation and dynamic summary metrics',

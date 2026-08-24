@@ -1,38 +1,65 @@
 import { motion } from 'framer-motion'
+import { SketchCard } from '@/components/ui/SketchCard'
+import { TapeStrip, Star4Point } from '@/components/ui/Doodles'
+import { getAssetUrl } from '@/utils/asset'
 
 export function AboutSection() {
   return (
-    <section id="about" style={{ padding: '120px 0' }}>
-      <div className="editorial-container">
+    <section
+      id="about"
+      style={{
+        background: 'var(--paper-2)',
+        padding: 'clamp(80px, 12vh, 120px) 0',
+        borderTop: '1.5px solid var(--ink)',
+        borderBottom: '1.5px solid var(--ink)',
+        position: 'relative',
+      }}
+    >
+      {/* Decorative sparkle */}
+      <div style={{ position: 'absolute', top: '20px', right: '10%', opacity: 0.3 }} className="anim-float">
+        <Star4Point size={24} color="var(--ink)" />
+      </div>
+
+      <div className="container">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          style={{ marginBottom: '56px' }}
+          transition={{ duration: 0.4 }}
+          style={{ marginBottom: '40px' }}
         >
-          <span className="section-eyebrow">BACKGROUND</span>
-          <h2 className="section-title">About Phani</h2>
+          <div className="section-label">— about me</div>
+          <h2 className="section-heading">About Phani</h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Main Statement & Narrative */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Main Statement Card (8 cols) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-8 flex flex-col gap-6"
+            className="lg:col-span-8"
           >
-            <div className="editorial-card p-8 md:p-10">
+            <SketchCard
+              padding="clamp(28px, 4vw, 44px)"
+              rotate={-0.3}
+              shadow="md"
+            >
+              {/* Tape strip at top */}
+              <div style={{ position: 'absolute', top: -11, left: 30, zIndex: 5 }}>
+                <TapeStrip width={90} height={20} angle={-3} color="rgba(254, 240, 138, 0.9)" />
+              </div>
+
               <p
                 style={{
-                  fontSize: 'clamp(20px, 2.5vw, 26px)',
+                  fontSize: 'clamp(20px, 2.3vw, 25px)',
                   fontWeight: 600,
-                  color: 'var(--text-primary)',
+                  color: 'var(--ink)',
                   lineHeight: 1.5,
                   marginBottom: '20px',
+                  fontFamily: 'var(--font-sketch)',
                 }}
               >
                 I am a B.Tech Information Technology student focused on building functional software, on-device AI tools, and creative digital experiences.
@@ -40,10 +67,11 @@ export function AboutSection() {
 
               <p
                 style={{
-                  fontSize: '16px',
-                  color: 'var(--text-secondary)',
+                  fontSize: '15.5px',
+                  color: 'var(--ink-mid)',
                   lineHeight: 1.75,
                   marginBottom: '16px',
+                  fontFamily: 'var(--font-body)',
                 }}
               >
                 I enjoy learning by building real projects, debugging complex edge cases under pressure, and understanding how systems operate beneath abstractions.
@@ -51,17 +79,18 @@ export function AboutSection() {
 
               <p
                 style={{
-                  fontSize: '16px',
-                  color: 'var(--text-secondary)',
+                  fontSize: '15.5px',
+                  color: 'var(--ink-mid)',
                   lineHeight: 1.75,
+                  fontFamily: 'var(--font-body)',
                 }}
               >
                 My technical work centers around local AI inference (speech recognition & on-device LLMs), full-stack web applications, Linux environments, and 3D visual production.
               </p>
-            </div>
+            </SketchCard>
           </motion.div>
 
-          {/* Education & Context Sidebar */}
+          {/* Education & Context Sidebar (4 cols) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -69,52 +98,81 @@ export function AboutSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="lg:col-span-4 flex flex-col gap-6"
           >
-            <div className="editorial-card p-6 md:p-8">
+            {/* Developer Polaroid Photo Card */}
+            <SketchCard rotate={1.2} padding="12px" shadow="md">
+              <div style={{ position: 'absolute', top: -10, right: 20, zIndex: 5 }}>
+                <TapeStrip width={70} height={18} angle={4} color="rgba(254, 240, 138, 0.9)" />
+              </div>
               <div
                 style={{
-                  fontSize: '12px',
+                  borderRadius: '4px',
+                  overflow: 'hidden',
+                  border: '1.5px solid var(--ink)',
+                  background: 'var(--white)',
+                  marginBottom: '10px',
+                }}
+              >
+                <img
+                  src={getAssetUrl('/assets/profile/phani_avatar.png')}
+                  alt="Phani Kumar - Developer Portrait"
+                  style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
+                />
+              </div>
+              <div style={{ textAlign: 'center', fontFamily: 'var(--font-sketch)', fontSize: '14px', color: 'var(--ink-mid)' }}>
+                ✦ Phani @ Desk — College Workspace
+              </div>
+            </SketchCard>
+
+            <SketchCard rotate={-0.4} padding="24px" shadow="sm">
+              <div
+                style={{
+                  fontFamily: 'var(--font-sketch)',
+                  fontSize: '14px',
                   fontWeight: 700,
-                  color: 'var(--accent)',
+                  color: 'var(--ink-light)',
                   textTransform: 'uppercase',
-                  letterSpacing: '0.1em',
-                  marginBottom: '16px',
+                  letterSpacing: '0.08em',
+                  marginBottom: '12px',
                 }}
               >
                 ACADEMIC & DETAILS
               </div>
 
-              <div className="mb-6">
-                <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>
+              <div style={{ marginBottom: '18px' }}>
+                <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '2px' }}>
+                  HEMANTH NAGA VENKATA PHANIKUMAR
+                </div>
+                <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--ink)', marginBottom: '2px' }}>
                   B.Tech Information Technology
                 </div>
-                <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--accent)', marginBottom: '4px' }}>
-                  3rd Year Student (2024–2028)
+                <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--yellow-dark)', marginBottom: '4px' }}>
+                  Sasi Institute of Technology & Engineering
                 </div>
-                <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                  Rajahmundry, India
+                <div style={{ fontSize: '13px', color: 'var(--ink-mid)' }}>
+                  Batch 2024–2028 · India
                 </div>
               </div>
 
-              <div className="flex flex-col gap-4 pt-6" style={{ borderTop: '1px solid var(--border-color)' }}>
+              <div style={{ borderTop: '1.5px dashed var(--ink-light)', paddingTop: '16px' }} className="flex flex-col gap-3">
                 <div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>
                     DEVELOPMENT ENVIRONMENT
                   </div>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)' }}>
                     Linux / Arch & Ubuntu
                   </div>
                 </div>
 
                 <div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>
                     FOCUS AREAS
                   </div>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                    Local AI · Web & APIs · 3D Art
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)' }}>
+                    Local AI · Web & APIs · 3D Media
                   </div>
                 </div>
               </div>
-            </div>
+            </SketchCard>
           </motion.div>
         </div>
       </div>

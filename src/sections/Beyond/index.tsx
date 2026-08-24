@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion'
+import { SketchCard } from '@/components/ui/SketchCard'
+import { getAssetUrl } from '@/utils/asset'
 
 interface CreativeCard {
   title: string
@@ -39,141 +41,143 @@ const CREATIVE_DISCIPLINES: CreativeCard[] = [
   },
 ]
 
+const ROTATIONS = [-0.4, 0.4, -0.3, 0.3]
+
 export function BeyondSection() {
   return (
     <section
       id="beyond"
       style={{
-        paddingTop: '90px',
-        paddingBottom: '40px',
-        scrollMarginTop: '100px',
+        background: 'var(--paper)',
+        padding: 'clamp(80px, 12vh, 120px) 0',
+        position: 'relative',
       }}
     >
-      <div className="editorial-container">
-        {/* Section Header */}
+      <div className="container">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.4 }}
           style={{ marginBottom: '44px' }}
         >
-          <span className="section-eyebrow">CREATIVE TECHNOLOGY</span>
-          <h2 className="section-title">Creative Work</h2>
-          <p className="section-desc">
+          <div className="section-label">— creative media</div>
+          <h2 className="section-heading">Beyond Code</h2>
+          <p style={{ fontSize: '15px', color: 'var(--ink-mid)', maxWidth: '500px', marginTop: '6px' }}>
             Complementing software engineering with 3D design, motion graphics, video production, and UI prototyping.
           </p>
         </motion.div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-start">
+        {/* 2x2 Grid */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 460px), 1fr))',
+            gap: '28px',
+          }}
+        >
           {CREATIVE_DISCIPLINES.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="editorial-card group flex flex-col justify-between"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                border: '1px solid var(--border-color)',
-                borderRadius: '14px',
-                padding: '20px',
-                transition: 'transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateY(-4px)'
-                e.currentTarget.style.borderColor = 'rgba(110, 168, 255, 0.35)'
-                e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.borderColor = 'var(--border-color)'
-                e.currentTarget.style.boxShadow = 'none'
-              }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
             >
-              <div>
-                {/* Visual Image Banner */}
-                <div
-                  className="overflow-hidden rounded-lg mb-4 border border-[var(--border-color)]"
-                  style={{ height: '160px', backgroundColor: '#07080B' }}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      transition: 'transform 0.4s ease',
-                    }}
-                    className="group-hover:scale-[1.03]"
-                  />
-                </div>
-
-                {/* Eyebrow Tool */}
-                <div
-                  style={{
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    color: 'var(--accent)',
-                    textTransform: 'uppercase',
-                    marginBottom: '6px',
-                  }}
-                >
-                  {item.tools}
-                </div>
-
-                {/* Title */}
-                <h3
-                  style={{
-                    fontSize: '22px',
-                    fontWeight: 700,
-                    letterSpacing: '-0.02em',
-                    color: 'var(--text-primary)',
-                    marginBottom: '8px',
-                  }}
-                >
-                  {item.title}
-                </h3>
-
-                {/* Description */}
-                <p
-                  style={{
-                    fontSize: '14.5px',
-                    color: 'var(--text-secondary)',
-                    lineHeight: 1.6,
-                    marginBottom: '18px',
-                  }}
-                >
-                  {item.desc}
-                </p>
-              </div>
-
-              {/* Tags Footer */}
-              <div
-                className="flex items-center gap-2 flex-wrap pt-3"
-                style={{ borderTop: '1px solid var(--border-color)' }}
+              <SketchCard
+                rotate={ROTATIONS[idx % ROTATIONS.length]}
+                padding="0px"
+                shadow="sm"
+                className="overflow-hidden h-full flex flex-col justify-between"
               >
-                {item.tags.map((tag, tIdx) => (
-                  <span
-                    key={tIdx}
+                <div>
+                  {/* Image container with ink border */}
+                  <div
                     style={{
-                      fontSize: '12px',
-                      color: 'var(--text-muted)',
-                      backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                      padding: '2px 9px',
-                      borderRadius: '6px',
-                      border: '1px solid var(--border-color)',
+                      height: '180px',
+                      overflow: 'hidden',
+                      borderBottom: '1.5px solid var(--ink)',
+                      background: 'var(--paper-2)',
                     }}
                   >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
+                    <img
+                      src={getAssetUrl(item.image)}
+                      alt={item.title}
+                      loading="lazy"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        filter: 'contrast(1.05)',
+                        transition: 'transform 0.3s ease',
+                      }}
+                      className="hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Content area */}
+                  <div style={{ padding: '20px' }}>
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        padding: '2px 8px',
+                        background: 'var(--yellow)',
+                        border: '1px solid var(--ink)',
+                        borderRadius: '2px',
+                        marginBottom: '8px',
+                        fontFamily: 'var(--font-sketch)',
+                      }}
+                    >
+                      {item.tools}
+                    </span>
+
+                    <h3
+                      style={{
+                        fontFamily: 'var(--font-sketch)',
+                        fontSize: '22px',
+                        fontWeight: 700,
+                        color: 'var(--ink)',
+                        margin: '0 0 6px',
+                      }}
+                    >
+                      {item.title}
+                    </h3>
+
+                    <p style={{ fontSize: '14px', color: 'var(--ink-mid)', lineHeight: 1.6, margin: '0 0 14px' }}>
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    padding: '12px 20px',
+                    borderTop: '1px dashed var(--ink-light)',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '6px',
+                  }}
+                >
+                  {item.tags.map((tag, tIdx) => (
+                    <span
+                      key={tIdx}
+                      style={{
+                        fontSize: '11px',
+                        color: 'var(--ink-mid)',
+                        background: 'var(--paper-2)',
+                        padding: '2px 7px',
+                        borderRadius: '2px',
+                        border: '1px solid var(--ink-light)',
+                      }}
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </SketchCard>
             </motion.div>
           ))}
         </div>

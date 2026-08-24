@@ -1,343 +1,230 @@
-import { useRef } from 'react'
-import { Link } from 'react-router-dom'
-import { Canvas, useFrame } from '@react-three/fiber'
-import * as THREE from 'three'
-import { FloatingParticles } from '@/components/three/FloatingParticles'
-import { AudioWaveform } from '@/components/three/AudioWaveform'
-import { HolographicPanel } from '@/components/three/HolographicPanel'
-import { Sparkle, Star4Point, TapeStrip } from '@/components/ui/Doodles'
+import { useNavigate } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import { SketchCard } from '@/components/ui/SketchCard'
+import { SketchButton } from '@/components/ui/SketchButton'
+import { TapeStrip } from '@/components/ui/Doodles'
+import { getAssetUrl } from '@/utils/asset'
 
-const COLOR = '#3B82F6'
-const ACCENT = '#9B8CFF'
+const STATS = [
+  { value: '0 bytes', label: 'Cloud Egress' },
+  { value: '100% Local', label: 'Inference Engine' },
+  { value: 'Q4_K_M', label: 'Quantization' },
+]
 
-function VaaniHeroScene() {
-  const micRef = useRef<THREE.Group>(null)
-  useFrame(({ clock }) => {
-    if (micRef.current) {
-      micRef.current.rotation.y = Math.sin(clock.getElapsedTime() * 0.4) * 0.3
-      micRef.current.position.y = Math.sin(clock.getElapsedTime() * 0.7) * 0.08
-    }
-  })
-  return (
-    <>
-      <ambientLight intensity={0.4} color="#071A4A" />
-      <pointLight position={[2, 3, 2]} intensity={3.5} color={COLOR} />
-      <pointLight position={[-2, 1, 1]} intensity={2} color={ACCENT} />
-      <FloatingParticles count={80} spread={10} colors={[COLOR, ACCENT, '#F24EAF']} />
-      <group ref={micRef}>
-        {/* Stand base */}
-        <mesh position={[0, -1.2, 0]}>
-          <cylinderGeometry args={[0.25, 0.3, 0.08, 20]} />
-          <meshStandardMaterial color="#222" metalness={0.9} roughness={0.1} />
-        </mesh>
-        {/* Arm */}
-        <mesh position={[0, -0.5, 0]}>
-          <cylinderGeometry args={[0.04, 0.04, 1.4, 12]} />
-          <meshStandardMaterial color="#333" metalness={0.8} roughness={0.2} />
-        </mesh>
-        {/* Capsule */}
-        <mesh position={[0, 0.4, 0]}>
-          <capsuleGeometry args={[0.22, 0.5, 12, 24]} />
-          <meshStandardMaterial color={COLOR} metalness={0.5} roughness={0.3} emissive={COLOR} emissiveIntensity={0.4} />
-        </mesh>
-        {/* Grille lines */}
-        {[-0.15, -0.05, 0.05, 0.15].map((y, i) => (
-          <mesh key={i} position={[0, 0.4 + y, 0.2]} rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.21, 0.21, 0.005, 20]} />
-            <meshStandardMaterial color="#111" />
-          </mesh>
-        ))}
-      </group>
-      {/* Waveforms */}
-      <group position={[0, -0.2, 0]}>
-        <AudioWaveform width={4} amplitude={0.35} frequency={2} color={COLOR} />
-      </group>
-      <group position={[0, -0.5, 0]}>
-        <AudioWaveform width={3.5} amplitude={0.2} frequency={1.5} color={ACCENT} lineCount={60} />
-      </group>
-      <HolographicPanel position={[-2.8, 0.6, -1]} rotation={[0, 0.5, 0]} width={1.1} height={0.7} color={COLOR} />
-      <HolographicPanel position={[2.8, 0.3, -1]} rotation={[0, -0.5, 0]} width={1.1} height={0.7} color={ACCENT} />
-    </>
-  )
-}
+const HIGHLIGHTS = [
+  'Sub-800ms end-to-end voice query loop on modern x86 CPU architecture',
+  'Zero audio egress — 100% air-gapped local pipeline ensuring total privacy',
+  'Custom Voice Activity Detection (VAD) audio gating and real-time buffer management',
+  'Demonstrated live and evaluated at regional university hackathon',
+]
 
-const PIPELINE = [
-  { step: 'SPEECH INPUT', icon: '🎤', desc: 'Microphone captures live Telugu / English acoustic stream via low-latency ALSA audio ring buffer.' },
-  { step: 'VAD GATING', icon: '📡', desc: 'Voice activity detection separates background silence from real human speech packets.' },
-  { step: 'WHISPER STT', icon: '⚡', desc: 'faster-whisper (CTranslate2 INT8) transcribes audio to token text on CPU in ~280ms.' },
-  { step: 'LOCAL LLM (OLLAMA)', icon: '🧠', desc: 'GGUF Q4_K_M quantized local LLM processes query and generates conversational answer with zero cloud dependency.' },
-  { step: 'PIPER TTS', icon: '🔊', desc: 'Piper neural engine synthesizes high-fidelity audio waveform via ONNX runtime voice checkpoint.' },
+const TECH = [
+  'Python',
+  'faster-whisper',
+  'Ollama (GGUF)',
+  'Piper TTS',
+  'FastAPI',
+  'Linux',
+  'ONNX Runtime',
 ]
 
 export function VAINIDetailPage() {
+  const navigate = useNavigate()
+
   return (
-    <div style={{ background: '#071A4A', minHeight: '100vh', color: '#FFFFFF' }}>
-      {/* Back Navigation Bar */}
-      <div style={{ position: 'fixed', top: '24px', left: '32px', zIndex: 100 }}>
-        <Link
-          to="/"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '10px 20px',
-            borderRadius: '9999px',
-            background: 'rgba(7, 26, 74, 0.85)',
-            backdropFilter: 'blur(12px)',
-            border: '1px solid rgba(123, 108, 255, 0.3)',
-            fontSize: '11px',
-            fontWeight: 800,
-            letterSpacing: '0.15em',
-            color: '#FFFFFF',
-            textDecoration: 'none',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
-            transition: 'all 0.25s ease',
-          }}
-          onMouseEnter={e => {
-            const el = e.currentTarget as HTMLElement
-            el.style.borderColor = 'var(--pink-anime)'
-            el.style.background = 'rgba(242, 78, 175, 0.2)'
-          }}
-          onMouseLeave={e => {
-            const el = e.currentTarget as HTMLElement
-            el.style.borderColor = 'rgba(123, 108, 255, 0.3)'
-            el.style.background = 'rgba(7, 26, 74, 0.85)'
-          }}
-        >
-          ← BACK TO OVERVIEW
-        </Link>
-      </div>
+    <div
+      style={{
+        background: 'var(--paper)',
+        minHeight: '100vh',
+        paddingTop: '110px',
+        paddingBottom: 'clamp(80px, 12vh, 120px)',
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 900,
+          margin: '0 auto',
+          padding: '0 clamp(20px, 5vw, 60px)',
+        }}
+      >
+        {/* Back Button */}
+        <div style={{ marginBottom: '32px' }}>
+          <SketchButton variant="default" onClick={() => navigate('/')} style={{ fontSize: '13px', padding: '6px 14px' }}>
+            ← Back to Overview
+          </SketchButton>
+        </div>
 
-      {/* Hero 3D Waveform Canvas */}
-      <div style={{ height: '70vh', minHeight: '500px', position: 'relative' }}>
-        <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 6], fov: 55 }}>
-          <VaaniHeroScene />
-        </Canvas>
-
-        {/* Hero Title Overlay */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '10%',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            textAlign: 'center',
-            pointerEvents: 'none',
-            width: '100%',
-            padding: '0 20px',
-          }}
+        {/* Main Title Block */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          style={{ marginBottom: '36px' }}
         >
-          <span className="section-badge">
-            01 / PROJECT SHOWCASE
-          </span>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="sketch-tag sketch-tag-filled">
+              AI & SPEECH SYSTEMS
+            </span>
+            <span className="sketch-tag sketch-tag-yellow">
+              BUILT
+            </span>
+          </div>
+
           <h1
             style={{
-              fontSize: 'clamp(56px, 9vw, 110px)',
-              fontWeight: 900,
-              letterSpacing: '-0.03em',
-              lineHeight: 0.9,
-              margin: '0 0 12px',
-              textShadow: '0 8px 32px rgba(7, 26, 74, 0.8)',
+              fontFamily: 'var(--font-sketch)',
+              fontSize: 'clamp(44px, 8vw, 76px)',
+              fontWeight: 700,
+              color: 'var(--ink)',
+              lineHeight: 1.0,
+              margin: '8px 0',
             }}
           >
-            VAANI<span style={{ color: 'var(--pink-anime)' }}>.AI</span>
+            VAANI
           </h1>
+
           <p
             style={{
-              fontSize: '14px',
-              fontWeight: 800,
-              letterSpacing: '0.2em',
-              color: 'var(--blue-soft)',
+              fontFamily: 'var(--font-sketch)',
+              fontSize: '20px',
+              color: 'var(--ink-light)',
               textTransform: 'uppercase',
+              letterSpacing: '0.04em',
+              margin: 0,
             }}
           >
-            LOCAL VOICE ASSISTANT × OFFLINE SPEECH INTELLIGENCE
+            100% Offline, Privacy-First Speech & LLM Intelligence
           </p>
-        </div>
+        </motion.div>
 
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: '40%',
-            background: 'linear-gradient(to top, #071A4A, transparent)',
-          }}
-        />
-      </div>
-
-      {/* Main Content Area */}
-      <div className="section-container" style={{ paddingTop: '40px', paddingBottom: '120px' }}>
-        {/* Tech Stack Chips & Status */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '50px' }}>
-          {['Python', 'faster-whisper', 'Ollama (GGUF)', 'Piper TTS', 'ONNX Runtime', 'FastAPI', 'Linux ALSA'].map(t => (
-            <span
-              key={t}
+        {/* Hero Screenshot Showcase */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          style={{ marginBottom: '32px' }}
+        >
+          <SketchCard rotate={-0.3} padding="12px" shadow="lg">
+            <div style={{ position: 'absolute', top: -11, right: 30, zIndex: 5 }}>
+              <TapeStrip width={90} height={20} angle={-2} color="rgba(254, 240, 138, 0.9)" />
+            </div>
+            <div
               style={{
-                padding: '6px 14px',
-                borderRadius: '8px',
-                fontSize: '11px',
-                fontWeight: 700,
-                background: 'rgba(61, 130, 255, 0.12)',
-                border: '1px solid rgba(61, 130, 255, 0.3)',
-                color: '#93C5FD',
+                borderRadius: '4px',
+                overflow: 'hidden',
+                border: '1.5px solid var(--ink)',
+                boxShadow: 'var(--shadow-xs)',
               }}
             >
-              {t}
-            </span>
+              <img
+                src={getAssetUrl('/projects/vaani_preview.png')}
+                alt="VAANI Local Voice & LLM Dashboard"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+            </div>
+            <div style={{ padding: '8px 4px 4px', textAlign: 'center', fontFamily: 'var(--font-sketch)', fontSize: '14px', color: 'var(--ink-mid)' }}>
+              ✦ Live Local Audio Waveform & Ollama LLM Inference Dashboard
+            </div>
+          </SketchCard>
+        </motion.div>
+
+        {/* Stats Row */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gap: '16px',
+            marginBottom: '32px',
+          }}
+        >
+          {STATS.map((s, i) => (
+            <SketchCard key={i} rotate={i % 2 === 0 ? -0.4 : 0.4} padding="16px" shadow="sm">
+              <div style={{ fontFamily: 'var(--font-sketch)', fontSize: '24px', fontWeight: 700, color: 'var(--ink)' }}>
+                {s.value}
+              </div>
+              <div style={{ fontSize: '12px', color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                {s.label}
+              </div>
+            </SketchCard>
           ))}
-          <span
-            style={{
-              padding: '6px 14px',
-              borderRadius: '8px',
-              fontSize: '11px',
-              fontWeight: 800,
-              color: '#4ADE80',
-              background: 'rgba(74, 222, 128, 0.12)',
-              border: '1px solid rgba(74, 222, 128, 0.3)',
-            }}
-          >
-            ✓ 100% BUILT & DEMOED
-          </span>
         </div>
 
-        {/* 2-Column Overview */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: '40px', marginBottom: '70px' }}>
-          <div className="glass-dark" style={{ padding: '36px' }}>
-            <span className="section-badge" style={{ color: COLOR }}>
-              WHY I BUILT IT
-            </span>
-            <p style={{ fontSize: '16px', lineHeight: 1.8, color: 'rgba(255, 255, 255, 0.8)', margin: 0 }}>
-              Cloud-based voice assistants (Siri, Alexa, Google) send raw audio to remote datacenters, creating severe privacy risks and failing completely without steady internet. For our college hackathon, I set out to prove that state-of-the-art voice AI can run 100% locally on standard consumer CPU laptops with zero cloud egress.
+        {/* Overview & Architecture Card */}
+        <div style={{ marginBottom: '32px' }}>
+          <SketchCard padding="28px" shadow="md" rotate={-0.2}>
+            <div style={{ position: 'absolute', top: -10, left: 30, zIndex: 2 }}>
+              <TapeStrip width={80} height={18} color="rgba(254, 240, 138, 0.9)" />
+            </div>
+
+            <h2 style={{ fontFamily: 'var(--font-sketch)', fontSize: '24px', fontWeight: 700, color: 'var(--ink)', marginBottom: '12px' }}>
+              Project Deep-Dive
+            </h2>
+
+            <p style={{ fontSize: '15px', color: 'var(--ink-mid)', lineHeight: 1.75, marginBottom: '16px' }}>
+              VAANI is an offline intelligent voice assistant that runs entirely on local consumer hardware without sending a single byte of telemetry or audio stream to external servers. It stitches together high-performance INT8-quantized STT using faster-whisper, local prompt synthesis with GGUF-quantized small language models inside Ollama, and instant low-latency audio response rendering with Piper TTS.
             </p>
-          </div>
 
-          <div className="glass-dark" style={{ padding: '36px' }}>
-            <span className="section-badge" style={{ color: ACCENT }}>
-              THE CORE PROBLEM & SOLUTION
-            </span>
-            <p style={{ fontSize: '16px', lineHeight: 1.8, color: 'rgba(255, 255, 255, 0.8)', margin: 0 }}>
-              The hardest challenge was reducing the latency budget: STT + LLM token generation + TTS synthesis had to execute in under one second on a CPU without overheating. By tuning CTranslate2 INT8 quantization, using small quantized GGUF weights, and piping ONNX raw audio buffers directly to ALSA, we achieved real-time dialogue.
+            <p style={{ fontSize: '15px', color: 'var(--ink-mid)', lineHeight: 1.75 }}>
+              The core challenge was orchestrating streaming audio buffer ingestion, Voice Activity Detection gating, and multi-threaded CPU inference to achieve a responsive human conversational loop under strict compute constraints.
             </p>
-          </div>
+          </SketchCard>
         </div>
 
-        {/* Grav Illustration: Air-Gapped AI */}
-        <div className="glass-dark" style={{ padding: '24px', marginBottom: '70px', display: 'flex', justifyContent: 'center', background: '#FFFFFF', borderRadius: '12px' }}>
-          <img
-            src="/assets/illustrations/grav_airgapped_ai.png"
-            alt="Grav cutting the cloud server cord to plug into a local laptop"
-            style={{ width: '100%', maxWidth: '800px', height: 'auto', display: 'block' }}
-          />
+        {/* Highlights List */}
+        <div style={{ marginBottom: '32px' }}>
+          <SketchCard padding="28px" shadow="sm" rotate={0.3}>
+            <h2 style={{ fontFamily: 'var(--font-sketch)', fontSize: '24px', fontWeight: 700, color: 'var(--ink)', marginBottom: '16px' }}>
+              Key Technical Milestones
+            </h2>
+
+            <div className="flex flex-col gap-3">
+              {HIGHLIGHTS.map((h, i) => (
+                <div key={i} className="flex items-start gap-3">
+                  <span style={{ color: 'var(--yellow-dark)', fontWeight: 'bold', fontSize: '16px', lineHeight: 1.2 }}>
+                    ✓
+                  </span>
+                  <span style={{ fontSize: '14.5px', color: 'var(--ink)', lineHeight: 1.6 }}>
+                    {h}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </SketchCard>
         </div>
 
-        {/* Visual Pipeline Architecture */}
-        <div className="glass-dark" style={{ padding: '40px', marginBottom: '70px' }}>
-          <div className="flex items-center gap-3 mb-6">
-            <span className="section-badge" style={{ color: '#F24EAF' }}>
-              HOW IT WORKS — AUDIO & INFERENCE PIPELINE
-            </span>
-            <span className="font-handwritten text-pink-300 text-lg">
-              end-to-end local flow
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            {PIPELINE.map((stage, i) => (
-              <div
-                key={i}
+        {/* Tech Stack */}
+        <div style={{ marginBottom: '44px' }}>
+          <h3 style={{ fontFamily: 'var(--font-sketch)', fontSize: '20px', fontWeight: 700, color: 'var(--ink)', marginBottom: '12px' }}>
+            Technologies & Libraries
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {TECH.map(t => (
+              <span
+                key={t}
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '24px',
-                  padding: '16px 20px',
-                  background: 'rgba(7, 26, 74, 0.5)',
-                  border: '1px solid rgba(123, 108, 255, 0.15)',
-                  borderRadius: '12px',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  padding: '4px 12px',
+                  border: '1.5px solid var(--ink)',
+                  background: 'var(--white)',
+                  borderRadius: '2px',
+                  boxShadow: '2px 2px 0px var(--ink)',
                 }}
               >
-                <div
-                  style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '50%',
-                    background: `${COLOR}22`,
-                    border: `1.5px solid ${COLOR}66`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '20px',
-                    flexShrink: 0,
-                  }}
-                >
-                  {stage.icon}
-                </div>
-                <div style={{ flex: 1 }}>
-                  <p style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '0.12em', color: COLOR, margin: '0 0 4px', textTransform: 'uppercase' }}>
-                    STAGE 0{i + 1} — {stage.step}
-                  </p>
-                  <p style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.7)', lineHeight: 1.5, margin: 0 }}>
-                    {stage.desc}
-                  </p>
-                </div>
-              </div>
+                {t}
+              </span>
             ))}
           </div>
         </div>
 
-        {/* Key Features 4-Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '20px', marginBottom: '70px' }}>
-          {[
-            { title: 'Speech-to-Text', desc: 'faster-whisper INT8 CPU inference with automated punctuation', icon: '⚡' },
-            { title: 'Local Reasoning', desc: 'Ollama GGUF Q4 quantized conversational agent', icon: '🧠' },
-            { title: 'Neural Speech', desc: 'Piper TTS ONNX checkpoint for human-like timbre', icon: '🔊' },
-            { title: 'Offline First', desc: 'Zero cloud telemetry or internet bandwidth required', icon: '🔒' },
-          ].map((feat, idx) => (
-            <div key={idx} className="glass-dark" style={{ padding: '24px' }}>
-              <span style={{ fontSize: '28px', display: 'block', marginBottom: '12px' }}>{feat.icon}</span>
-              <h4 style={{ fontSize: '16px', fontWeight: 800, color: '#FFFFFF', margin: '0 0 6px' }}>{feat.title}</h4>
-              <p style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.6)', lineHeight: 1.6, margin: 0 }}>{feat.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Footer Actions */}
-        <div className="flex items-center gap-4 flex-wrap">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              padding: '14px 28px',
-              borderRadius: '8px',
-              background: 'linear-gradient(135deg, #1557C0, #3D82FF)',
-              color: '#FFFFFF',
-              fontSize: '12px',
-              fontWeight: 800,
-              letterSpacing: '0.15em',
-              textDecoration: 'none',
-              boxShadow: '0 4px 20px rgba(61, 130, 255, 0.3)',
-            }}
-          >
-            VIEW SOURCE ON GITHUB →
-          </a>
-          <Link
-            to="/#projects"
-            style={{
-              padding: '14px 28px',
-              borderRadius: '8px',
-              background: 'rgba(11, 42, 104, 0.6)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              color: 'rgba(255, 255, 255, 0.8)',
-              fontSize: '12px',
-              fontWeight: 800,
-              letterSpacing: '0.15em',
-              textDecoration: 'none',
-            }}
-          >
-            ← BROWSE ALL PROJECTS
-          </Link>
+        {/* Bottom CTA */}
+        <div className="flex items-center justify-between border-t border-[var(--ink)] pt-6 flex-wrap gap-4">
+          <span style={{ fontFamily: 'var(--font-sketch)', fontSize: '16px', color: 'var(--ink-light)' }}>
+            ✦ Air-Gapped Intelligence Series
+          </span>
+          <SketchButton variant="primary" onClick={() => navigate('/')}>
+            ← Back to All Projects
+          </SketchButton>
         </div>
       </div>
     </div>

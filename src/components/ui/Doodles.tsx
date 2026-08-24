@@ -1,145 +1,121 @@
-import React from 'react'
+/* Hand-drawn SVG doodle elements for the sketchbook portfolio */
 
-export function Sparkle({ size = 24, color = '#F24EAF', className = '' }: { size?: number; color?: string; className?: string }) {
+/* ---- Arrow (pointing right, hand-drawn feel) ---- */
+export function ArrowRight({ size = 36, color = '#1a1a1a' }: { size?: number; color?: string }) {
   return (
-    <svg aria-hidden="true" width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
+    <svg width={size} height={size * 0.55} viewBox="0 0 64 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 17.5 C15 16 35 17 52 17.5" stroke={color} strokeWidth="2" strokeLinecap="round" />
+      <path d="M44 8 C49 12 54 16 52 17.5 C50 19 45 22 42 27" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/* ---- Curved arrow (pointing down-right) ---- */
+export function ArrowCurved({ size = 48, color = '#1a1a1a' }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 8 C10 20 18 32 36 40" stroke={color} strokeWidth="2" strokeLinecap="round" />
+      <path d="M30 36 C32 36 36 38 36 40 C36 42 34 44 34 46" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/* ---- 4-point sparkle star ---- */
+export function Star4Point({ size = 24, color = '#1a1a1a' }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2 L13 10 L22 12 L13 14 L12 22 L11 14 L2 12 L11 10 Z" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/* ---- Code symbols: </> ---- */
+export function CodeDoodle({ size = 32, color = '#888888' }: { size?: number; color?: string }) {
+  return (
+    <svg width={size * 2} height={size} viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 8 L4 16 L12 24" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M22 5 L18 27" stroke={color} strokeWidth="2" strokeLinecap="round" />
+      <path d="M28 8 L36 16 L28 24" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M44 14 L50 14" stroke={color} strokeWidth="2" strokeLinecap="round" />
+      <path d="M56 10 L60 16 L56 22" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/* ---- Wavy underline ---- */
+export function WavyUnderline({ width = 80, color = '#f5c518' }: { width?: number; color?: string }) {
+  return (
+    <svg width={width} height={8} viewBox={`0 0 ${width} 8`} fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
-        d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"
-        fill={color}
+        d={`M2 5 Q${width * 0.15} 2 ${width * 0.25} 5 Q${width * 0.35} 8 ${width * 0.5} 5 Q${width * 0.65} 2 ${width * 0.75} 5 Q${width * 0.85} 8 ${width - 2} 5`}
+        stroke={color}
+        strokeWidth="2"
+        strokeLinecap="round"
+        fill="none"
       />
     </svg>
   )
 }
 
-export function Star4Point({ size = 20, color = '#FFD166', className = '' }: { size?: number; color?: string; className?: string }) {
+/* ---- Straight underline (hand-drawn) ---- */
+export function InkUnderline({ width = 60, color = '#f5c518', thickness = 2.5 }: { width?: number; color?: string; thickness?: number }) {
   return (
-    <svg aria-hidden="true" width={size}
-      height={size}
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
-      <path
-        d="M10 0L12.5 7.5L20 10L12.5 12.5L10 20L7.5 12.5L0 10L7.5 7.5L10 0Z"
-        fill={color}
-      />
+    <svg width={width + 4} height={8} viewBox={`0 0 ${width + 4} 8`} fill="none">
+      <path d={`M1 5 Q${width * 0.3} 4 ${width * 0.6} 5.5 Q${width * 0.8} 6.5 ${width + 2} 5`} stroke={color} strokeWidth={thickness} strokeLinecap="round" />
     </svg>
   )
 }
 
-export function ScribbleArrow({ width = 60, height = 30, color = '#F24EAF', className = '' }: { width?: number; height?: number; color?: string; className?: string }) {
+/* ---- Small circle doodle ---- */
+export function CircleDoodle({ size = 20, color = '#888888' }: { size?: number; color?: string }) {
   return (
-    <svg aria-hidden="true" width={width}
-      height={height}
-      viewBox="0 0 70 35"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
-      <path
-        d="M5 25C18 28 40 26 55 12C57 10 59 7 60 5"
-        stroke={color}
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M48 5C53 5 61 4 63 6C63 8 61 14 59 18"
-        stroke={color}
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 2 C15.5 2 18 6 18 10 C18 14.5 14 18 10 18 C5.5 18 2 14 2 10 C2 5.5 5 2 10 2 Z" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   )
 }
 
-export function CurlyLoopArrow({ width = 50, height = 40, color = '#3D82FF', className = '' }: { width?: number; height?: number; color?: string; className?: string }) {
+/* ---- Sparkle (6-ray) ---- */
+export function Sparkle({ size = 28, color = '#1a1a1a' }: { size?: number; color?: string }) {
   return (
-    <svg aria-hidden="true" width={width}
-      height={height}
-      viewBox="0 0 60 50"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
-      <path
-        d="M5 40C15 42 35 44 40 28C44 14 28 10 24 20C20 30 38 38 52 24"
-        stroke={color}
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M45 22L53 23L52 32"
-        stroke={color}
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2 L14 26 M2 14 L26 14 M5 5 L23 23 M23 5 L5 23" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   )
 }
 
-export function TapeStrip({ width = 100, height = 28, color = 'rgba(254, 240, 138, 0.88)', angle = -3, className = '' }: { width?: number; height?: number; color?: string; angle?: number; className?: string }) {
+/* ---- Tape strip (horizontal masking tape) ---- */
+export function TapeStrip({ width = 90, height = 22, color = 'rgba(254, 240, 138, 0.85)', angle = -3 }: { width?: number; height?: number; color?: string; angle?: number }) {
   return (
-    <div aria-hidden="true"
-      className={className}
+    <div
       style={{
         width,
         height,
-        backgroundColor: color,
+        background: color,
         transform: `rotate(${angle}deg)`,
-        boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-        borderLeft: '2px dashed rgba(0,0,0,0.12)',
-        borderRight: '2px dashed rgba(0,0,0,0.12)',
-        backdropFilter: 'blur(3px)',
+        borderLeft: '1.5px dashed rgba(0,0,0,0.12)',
+        borderRight: '1.5px dashed rgba(0,0,0,0.12)',
+        boxShadow: '0 2px 5px rgba(0,0,0,0.06)',
+        pointerEvents: 'none',
       }}
     />
   )
 }
 
-export function PushPin({ color = '#FF4FA3', size = 24 }: { color?: string; size?: number }) {
+/* ---- Asterisk / star mark ---- */
+export function AsteriskDoodle({ size = 18, color = '#888888' }: { size?: number; color?: string }) {
   return (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="12" cy="9" r="6" fill={color} />
-      <circle cx="10" cy="7" r="2" fill="#FFFFFF" opacity="0.6" />
-      <path d="M12 15L12 23" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
+    <svg width={size} height={size} viewBox="0 0 18 18" fill="none">
+      <path d="M9 2 L9 16 M3 5 L15 13 M15 5 L3 13" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   )
 }
 
-export function CodingCatBadge({ size = 36 }: { size?: number }) {
+/* ---- Corner bracket mark ---- */
+export function CornerMark({ size = 14, color = '#888888' }: { size?: number; color?: string }) {
   return (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="20" cy="20" r="18" fill="#102B68" stroke="#F24EAF" strokeWidth="1.5" />
-      {/* Cat Ears */}
-      <polygon points="12,14 16,8 19,13" fill="#F24EAF" />
-      <polygon points="28,14 24,8 21,13" fill="#F24EAF" />
-      {/* Cat Face */}
-      <circle cx="20" cy="20" r="9" fill="#FFFFFF" />
-      {/* Eyes */}
-      <ellipse cx="17" cy="19" rx="1.5" ry="2" fill="#071A4A" />
-      <ellipse cx="23" cy="19" rx="1.5" ry="2" fill="#071A4A" />
-      {/* Nose & Whiskers */}
-      <polygon points="20,22 19,21 21,21" fill="#F24EAF" />
-      <path d="M14 21L10 20M14 23L10 24M26 21L30 20M26 23L30 24" stroke="#071A4A" strokeWidth="1" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-export function HeartDoodle({ size = 20, color = '#F24EAF' }: { size?: number; color?: string }) {
-  return (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-        fill={color}
-      />
+    <svg width={size} height={size} viewBox="0 0 14 14" fill="none">
+      <path d="M1 8 L1 1 L8 1" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

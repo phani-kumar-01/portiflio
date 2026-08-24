@@ -1,54 +1,81 @@
 import { motion } from 'framer-motion'
+import { SketchCard } from '@/components/ui/SketchCard'
 
 interface SkillItem {
   name: string
-  desc: string
-  status?: string
+  note: string
+  status: 'USED' | 'BUILDING' | 'LEARNING' | 'EXPLORING'
+  iconText: string
 }
 
-interface SkillCategory {
-  title: string
-  skills: SkillItem[]
+const STATUS_STYLE: Record<string, { bg: string; text: string; border: string }> = {
+  USED: { bg: 'var(--yellow-bg)', text: 'var(--ink)', border: 'var(--yellow-dark)' },
+  BUILDING: { bg: '#eef2ff', text: '#2563eb', border: '#93c5fd' },
+  LEARNING: { bg: '#f3e8ff', text: '#7e22ce', border: '#d8b4fe' },
+  EXPLORING: { bg: '#fff1f2', text: '#e11d48', border: '#fecdd3' },
 }
 
-const SKILL_CATEGORIES: SkillCategory[] = [
+const SKILL_BANDS: { num: string; category: string; color: string; items: SkillItem[] }[] = [
   {
-    title: 'PROGRAMMING LANGUAGES',
-    skills: [
-      { name: 'Python', desc: 'AI pipelines, automation, backend development' },
-      { name: 'Java', desc: 'OOP, web applications, backend services' },
-      { name: 'C++', desc: 'Problem solving and algorithms' },
-      { name: 'JavaScript / TypeScript', desc: 'Frontend web applications and async scripts' },
-      { name: 'SQL', desc: 'Relational database queries and schemas' },
+    num: '01',
+    category: 'PROGRAMMING',
+    color: '#3B82F6',
+    items: [
+      { name: 'Python', note: 'AI pipelines, automation, FastAPI', status: 'USED', iconText: '🐍' },
+      { name: 'Java', note: 'Enterprise web apps, OOP, Spring Boot', status: 'USED', iconText: '☕' },
+      { name: 'C++', note: 'Competitive programming & DSA', status: 'USED', iconText: '⚡' },
+      { name: 'JavaScript / TS', note: 'React, async workflows, frontend', status: 'USED', iconText: '🌐' },
+      { name: 'SQL', note: 'Relational schemas, queries & indexes', status: 'USED', iconText: '🗃️' },
+      { name: 'C', note: 'Low-level memory & systems foundations', status: 'LEARNING', iconText: '🔧' },
     ],
   },
   {
-    title: 'WEB & BACKEND',
-    skills: [
-      { name: 'React', desc: 'Component-based user interfaces' },
-      { name: 'Spring Boot', desc: 'Java REST APIs and backend architecture' },
-      { name: 'FastAPI', desc: 'Python async endpoints and AI services' },
-      { name: 'JSP / Servlets', desc: 'Java web application development' },
-      { name: 'Django', desc: 'Full-stack web applications' },
+    num: '02',
+    category: 'WEB & BACKEND',
+    color: '#FF4FA3',
+    items: [
+      { name: 'React 19', note: 'Component UI, state management, Vite', status: 'USED', iconText: '⚛️' },
+      { name: 'Spring Boot', note: 'Java RESTful backend APIs & auth', status: 'BUILDING', iconText: '🍃' },
+      { name: 'FastAPI', note: 'Python asynchronous AI endpoints', status: 'USED', iconText: '🚀' },
+      { name: 'JSP & Servlets', note: '3-tier MVC architecture & Tomcat', status: 'USED', iconText: '☕' },
+      { name: 'Django', note: 'Full-stack Python web & ORM', status: 'EXPLORING', iconText: '🎯' },
+      { name: 'HTML5 & CSS3', note: 'Responsive design & typography', status: 'USED', iconText: '🎨' },
     ],
   },
   {
-    title: 'AI & SYSTEMS',
-    skills: [
-      { name: 'faster-whisper', desc: 'CPU-optimized speech recognition' },
-      { name: 'Ollama', desc: 'Local LLM inference and model runtime' },
-      { name: 'Piper TTS', desc: 'Fast local neural text-to-speech' },
-      { name: 'Linux', desc: 'System configuration, distros and shell tooling' },
-      { name: 'Git & GitHub', desc: 'Version control and team workflows' },
+    num: '03',
+    category: 'AI & SPEECH',
+    color: '#7C4DFF',
+    items: [
+      { name: 'faster-whisper', note: 'CTranslate2 INT8 speech-to-text', status: 'USED', iconText: '🎙️' },
+      { name: 'Ollama (GGUF)', note: 'Local quantized model runtime', status: 'USED', iconText: '🦙' },
+      { name: 'Piper TTS', note: 'Fast local neural text-to-speech', status: 'USED', iconText: '🔊' },
+      { name: 'ONNX Runtime', note: 'Accelerated cross-platform inference', status: 'LEARNING', iconText: '⚡' },
+      { name: 'OpenCV', note: 'Image deskewing & document vision', status: 'BUILDING', iconText: '👁️' },
     ],
   },
   {
-    title: 'CREATIVE TECH',
-    skills: [
-      { name: 'Blender 3D', desc: '3D modeling, procedural shading and lighting' },
-      { name: 'After Effects', desc: 'Motion graphics, compositing and visual editing' },
-      { name: 'Premiere Pro', desc: 'Video editing, color grading and audio sync' },
-      { name: 'Figma', desc: 'UI design systems and interactive prototypes' },
+    num: '04',
+    category: 'SYSTEMS & DEVOPS',
+    color: '#FF7A59',
+    items: [
+      { name: 'Linux (9+ Distros)', note: 'Arch, Ubuntu, Kali, systemd, GRUB', status: 'USED', iconText: '🐧' },
+      { name: 'Git & GitHub', note: 'Branching, PRs, semantic commits', status: 'USED', iconText: '🐙' },
+      { name: 'Docker', note: 'Containerization & reproducible environments', status: 'LEARNING', iconText: '🐳' },
+      { name: 'MySQL & SQLite', note: 'Data normalization & queries', status: 'USED', iconText: '💾' },
+      { name: 'VS Code / IntelliJ', note: 'Development tooling & debugging', status: 'USED', iconText: '💻' },
+    ],
+  },
+  {
+    num: '05',
+    category: 'CREATIVE & 3D',
+    color: '#10B981',
+    items: [
+      { name: 'Blender 3D', note: '3D polygon modeling, shading, lighting', status: 'USED', iconText: '🧊' },
+      { name: 'After Effects', note: 'AMV motion graphics & compositing', status: 'USED', iconText: '🎬' },
+      { name: 'Premiere Pro', note: 'Velocity editing & video delivery', status: 'USED', iconText: '🎞️' },
+      { name: 'Figma', note: 'UI/UX wireframing & prototypes', status: 'USED', iconText: '📐' },
+      { name: 'Unreal Engine 5', note: 'Blueprints, Lumen GI & physics', status: 'EXPLORING', iconText: '🎮' },
     ],
   },
 ]
@@ -58,126 +85,157 @@ export function SkillsSection() {
     <section
       id="skills"
       style={{
-        paddingTop: '100px',
-        paddingBottom: '120px',
-        scrollMarginTop: '100px',
+        background: 'var(--paper)',
+        padding: 'clamp(80px, 12vh, 120px) 0',
+        position: 'relative',
       }}
     >
-      <div className="editorial-container">
-        {/* Section Header */}
+      <div className="container">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          style={{ marginBottom: '48px' }}
+          transition={{ duration: 0.4 }}
+          style={{ marginBottom: '40px' }}
         >
-          <span className="section-eyebrow">SKILLS</span>
-          <h2 className="section-title">Skills &amp; Technologies</h2>
-          <p className="section-desc">
-            A practical summary of programming languages, web frameworks, AI systems, and creative tools.
-          </p>
+          <div className="section-label">— technical toolkit</div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <h2 className="section-heading">Skills & Tools</h2>
+            <div className="flex items-center gap-2 flex-wrap">
+              {(['USED', 'BUILDING', 'LEARNING', 'EXPLORING'] as const).map(tag => {
+                const s = STATUS_STYLE[tag]
+                return (
+                  <span
+                    key={tag}
+                    style={{
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      padding: '2px 8px',
+                      borderRadius: '2px',
+                      border: `1px solid ${s.border}`,
+                      background: s.bg,
+                      color: s.text,
+                      fontFamily: 'var(--font-body)',
+                    }}
+                  >
+                    {tag}
+                  </span>
+                )
+              })}
+            </div>
+          </div>
         </motion.div>
 
-        {/* 2-Column Category Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-start">
-          {SKILL_CATEGORIES.map((cat, catIdx) => (
+        {/* 5 Group Panels */}
+        <div className="flex flex-col gap-6">
+          {SKILL_BANDS.map((band, bandIdx) => (
             <motion.div
-              key={catIdx}
-              initial={{ opacity: 0, y: 24 }}
+              key={band.num}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: catIdx * 0.08 }}
-              className="editorial-card group"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                border: '1px solid var(--border-color)',
-                borderRadius: '14px',
-                padding: '24px',
-                transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = 'rgba(110, 168, 255, 0.35)'
-                e.currentTarget.style.boxShadow = '0 8px 30px rgba(0, 0, 0, 0.25)'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'var(--border-color)'
-                e.currentTarget.style.boxShadow = 'none'
-              }}
+              transition={{ duration: 0.4, delay: bandIdx * 0.06 }}
             >
-              {/* Category Header */}
-              <div className="flex items-center gap-2 mb-4 pb-3" style={{ borderBottom: '1px solid var(--border-color)' }}>
-                <span
-                  style={{
-                    width: '6px',
-                    height: '6px',
-                    borderRadius: '50%',
-                    backgroundColor: 'var(--accent)',
-                    display: 'inline-block',
-                  }}
-                />
-                <h3
-                  style={{
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    letterSpacing: '0.1em',
-                    color: 'var(--accent)',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  {cat.title}
-                </h3>
-              </div>
-
-              {/* Skill Items Stacked Rows */}
-              <div className="flex flex-col">
-                {cat.skills.map((skill, sIdx) => {
-                  const isLast = sIdx === cat.skills.length - 1
-                  return (
-                    <div
-                      key={sIdx}
-                      className="group/item cursor-default"
+              <SketchCard
+                padding="20px 24px"
+                paper={true}
+                rotate={bandIdx % 2 === 0 ? -0.2 : 0.2}
+                style={{
+                  borderLeft: `4px solid ${band.color}`,
+                }}
+              >
+                {/* Group Title Row */}
+                <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
+                  <div className="flex items-center gap-2">
+                    <span style={{ fontFamily: 'monospace', fontWeight: 'bold', fontSize: '13px', color: 'var(--ink-light)' }}>
+                      {band.num}
+                    </span>
+                    <h3
                       style={{
-                        padding: '12px 10px',
-                        borderRadius: '8px',
-                        borderBottom: isLast ? 'none' : '1px solid rgba(255, 255, 255, 0.04)',
-                        transition: 'transform 0.2s ease, background-color 0.2s ease',
-                      }}
-                      onMouseEnter={e => {
-                        e.currentTarget.style.transform = 'translateX(4px)'
-                        e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.03)'
-                      }}
-                      onMouseLeave={e => {
-                        e.currentTarget.style.transform = 'translateX(0)'
-                        e.currentTarget.style.backgroundColor = 'transparent'
+                        fontFamily: 'var(--font-sketch)',
+                        fontSize: '20px',
+                        fontWeight: 700,
+                        color: 'var(--ink)',
+                        margin: 0,
+                        letterSpacing: '0.04em',
                       }}
                     >
-                      <div className="flex items-baseline justify-between gap-3 mb-1">
-                        <span
-                          style={{
-                            fontSize: '16px',
-                            fontWeight: 600,
-                            color: 'var(--text-primary)',
-                            transition: 'color 0.2s ease',
-                          }}
-                          className="group-hover/item:text-[var(--accent)]"
-                        >
-                          {skill.name}
-                        </span>
-                      </div>
+                      {band.category}
+                    </h3>
+                  </div>
+                  <span style={{ fontFamily: 'var(--font-sketch)', fontSize: '14px', color: 'var(--ink-light)' }}>
+                    {band.items.length} tools
+                  </span>
+                </div>
+
+                {/* Skill Chips Grid */}
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 170px), 1fr))',
+                    gap: '10px',
+                  }}
+                >
+                  {band.items.map(item => {
+                    const st = STATUS_STYLE[item.status]
+                    return (
                       <div
+                        key={item.name}
                         style={{
-                          fontSize: '13.5px',
-                          color: 'var(--text-secondary)',
-                          lineHeight: 1.5,
+                          background: 'var(--white)',
+                          border: '1.5px solid var(--ink)',
+                          boxShadow: '2px 2px 0px var(--ink)',
+                          borderRadius: '2px',
+                          padding: '10px 12px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                          minHeight: '82px',
+                          transition: 'transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease',
+                          cursor: 'default',
+                        }}
+                        onMouseEnter={e => {
+                          e.currentTarget.style.transform = 'translate(-2px, -2px)'
+                          e.currentTarget.style.boxShadow = '4px 4px 0px var(--ink)'
+                          e.currentTarget.style.background = 'var(--yellow-bg)'
+                        }}
+                        onMouseLeave={e => {
+                          e.currentTarget.style.transform = 'translate(0, 0)'
+                          e.currentTarget.style.boxShadow = '2px 2px 0px var(--ink)'
+                          e.currentTarget.style.background = 'var(--white)'
                         }}
                       >
-                        {skill.desc}
+                        <div className="flex items-start justify-between gap-1 mb-1">
+                          <span style={{ fontSize: '16px' }}>{item.iconText}</span>
+                          <span
+                            style={{
+                              fontSize: '9px',
+                              fontWeight: 700,
+                              padding: '1px 5px',
+                              borderRadius: '2px',
+                              border: `1px solid ${st.border}`,
+                              background: st.bg,
+                              color: st.text,
+                            }}
+                          >
+                            {item.status}
+                          </span>
+                        </div>
+
+                        <div>
+                          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink)', lineHeight: 1.2 }}>
+                            {item.name}
+                          </div>
+                          <div style={{ fontSize: '11px', color: 'var(--ink-mid)', marginTop: '2px', lineHeight: 1.3 }}>
+                            {item.note}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  )
-                })}
-              </div>
+                    )
+                  })}
+                </div>
+              </SketchCard>
             </motion.div>
           ))}
         </div>

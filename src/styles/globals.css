@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
 /* ============================================================
-   PHANI KUMAR — PRODUCTION DESIGN SYSTEM TOKENS
+   PHANI PORTFOLIO — HAND-DRAWN SKETCHBOOK DESIGN SYSTEM 2026
    ============================================================ */
 
 :root {
-  --bg-main: #0A0B0F;
-  --bg-surface: #111318;
-  --bg-elevated: #151820;
-  
-  --text-primary: #F5F7FA;
-  --text-secondary: #A4A9B5;
-  --text-muted: #6F7683;
-  
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.16);
-  
-  --accent: #6EA8FF;
-  --accent-hover: #93C5FD;
-  --accent-muted: rgba(110, 168, 255, 0.12);
+  /* Paper */
+  --paper:     #f8f6f1;
+  --paper-2:   #f0ece3;
+  --white:     #ffffff;
+
+  /* Ink */
+  --ink:       #1a1a1a;
+  --ink-mid:   #444444;
+  --ink-light: #888888;
+
+  /* Yellow accent */
+  --yellow:      #f5c518;
+  --yellow-bg:   #fef9e7;
+  --yellow-dark: #c9a006;
+
+  /* Hard offset shadows — no blur, pure ink */
+  --shadow-xs: 2px 2px 0px var(--ink);
+  --shadow-sm: 3px 3px 0px var(--ink);
+  --shadow-md: 5px 5px 0px var(--ink);
+  --shadow-lg: 7px 7px 0px var(--ink);
+
+  /* Borders */
+  --border-thin:    1.5px solid var(--ink);
+  --border-regular: 2px solid var(--ink);
+
+  /* Typography */
+  --font-sketch:  'Caveat', cursive;
+  --font-hand:    'Patrick Hand', cursive;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-nav:     'Caveat', cursive;
+
+  /* Layout */
+  --section-pad:    clamp(80px, 12vh, 120px);
+  --container-max:  1200px;
+  --container-pad:  clamp(20px, 5vw, 80px);
 }
 
+/* ---- Reset ---- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -30,112 +53,245 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
-  background-color: var(--bg-main);
-  color: var(--text-primary);
-}
-
-section[id] {
-  scroll-margin-top: 100px;
+  background: var(--paper);
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg-main);
-  color: var(--text-primary);
-  line-height: 1.7;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
   overflow-x: hidden;
+  cursor: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Selection */
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor { display: none !important; }
+}
+
+/* ---- Selection — Manga Ink & Dynamic Palette Accent ---- */
 ::selection {
-  background: var(--accent);
-  color: #0A0B0F;
+  background: var(--selection-bg, var(--ink));
+  color: var(--selection-color, var(--yellow));
+  text-shadow: 0 0 1px var(--selection-color, var(--yellow));
 }
 
-/* Standard Focus Visible State */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 4px;
+::-moz-selection {
+  background: var(--selection-bg, var(--ink));
+  color: var(--selection-color, var(--yellow));
+  text-shadow: 0 0 1px var(--selection-color, var(--yellow));
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-main);
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.24);
-}
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 0; }
 
-/* Editorial Container */
-.editorial-container {
-  max-width: 1200px;
+/* ---- Typography helpers ---- */
+.font-sketch { font-family: var(--font-sketch); }
+
+/* ---- Layout ---- */
+.container {
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--container-pad);
 }
 
-@media (max-width: 640px) {
-  .editorial-container {
-    padding: 0 20px;
-  }
+/* ---- SKETCH CARD — core primitive ---- */
+.sketch-card {
+  background: var(--white);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-sm);
+  border-radius: 3px;
+  position: relative;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* Premium Surface Card */
-.editorial-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
-  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+.sketch-card-paper {
+  background: var(--paper);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-sm);
+  border-radius: 3px;
+  position: relative;
 }
 
-.editorial-card:hover {
-  border-color: var(--border-hover);
-  background-color: var(--bg-elevated);
-}
-
-/* Section Eyebrow & Titles */
-.section-eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 10px;
-  display: block;
-}
-
-.section-title {
-  font-size: clamp(32px, 4.5vw, 52px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-  line-height: 1.15;
-  margin-bottom: 16px;
-}
-
-.section-desc {
+/* ---- Section labels ---- */
+.section-label {
+  font-family: var(--font-sketch);
   font-size: 17px;
-  color: var(--text-secondary);
-  max-width: 660px;
-  line-height: 1.7;
+  font-weight: 600;
+  color: var(--ink-light);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
 }
 
-/* Prefers Reduced Motion Support */
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+.section-heading {
+  font-family: var(--font-sketch);
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 700;
+  line-height: 1.0;
+  color: var(--ink);
+}
+
+/* ---- Ink tag / badge ---- */
+.sketch-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--white);
+  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+}
+
+.sketch-tag-yellow {
+  background: var(--yellow-bg);
+  border-color: var(--yellow-dark);
+  color: var(--ink);
+}
+
+.sketch-tag-filled {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* ---- Ink divider ---- */
+.ink-divider {
+  width: 100%;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+/* ---- Custom Cursor — ink style ---- */
+.cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+}
+
+.cursor__dot {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px; height: 8px;
+  background: var(--ink);
+  border-radius: 50%;
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+}
+
+.cursor__ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px; height: 32px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+}
+
+.cursor--hover .cursor__dot {
+  width: 5px; height: 5px;
+  background: var(--yellow-dark);
+}
+
+.cursor--hover .cursor__ring {
+  width: 48px; height: 48px;
+  border-color: var(--yellow-dark);
+}
+
+/* ---- Animations ---- */
+@keyframes floatDoodle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-7px) rotate(3deg); }
+}
+
+@keyframes drawLine {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.anim-float { animation: floatDoodle 4s ease-in-out infinite; }
+
+/* ---- Sketch button base ---- */
+.sketch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border: var(--border-regular);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: none;
+  border-radius: 3px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  text-decoration: none;
+}
+
+.sketch-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-md);
+  background: var(--yellow-bg);
+}
+
+.sketch-btn-primary {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.sketch-btn-primary:hover {
+  background: var(--ink);
+  color: var(--yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-md);
+}
+
+.sketch-btn-yellow {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.sketch-btn-yellow:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-md);
+  background: var(--yellow-dark);
+  color: var(--white);
+}
+
+/* ---- Corner marks decoration ---- */
+.has-corners {
+  position: relative;
+}
+
+.has-corners::before,
+.has-corners::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+.has-corners::before {
+  top: -3px; left: -3px;
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+}
+
+.has-corners::after {
+  bottom: -3px; right: -3px;
+  border-bottom: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
 }
