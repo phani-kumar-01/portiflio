@@ -1,0 +1,290 @@
+\documentclass[a4paper,10pt]{extarticle}
+
+%-----------------------------------------------------------
+% PACKAGES
+%-----------------------------------------------------------
+\usepackage[top=0.46in, bottom=0.46in, left=0.55in, right=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=black,
+    pdftitle={Koppisetti Hemanth Naga Venkata PhaniKumar - Resume},
+    pdfpagemode=UseNone
+}
+
+\urlstyle{same}
+\pagestyle{empty}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+%-----------------------------------------------------------
+% COLORS
+%-----------------------------------------------------------
+\definecolor{mygrey}{gray}{0.88}
+
+%-----------------------------------------------------------
+% GENERAL FORMATTING
+%-----------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{7pt}
+\linespread{1.08}
+
+\setlist[itemize]{
+    leftmargin=15pt,
+    itemsep=2.5pt,
+    topsep=3pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+%-----------------------------------------------------------
+% CUSTOM COMMANDS
+%-----------------------------------------------------------
+\newcommand{\resheading}[1]{%
+    \vspace{8pt}%
+    \noindent%
+    \colorbox{mygrey}{%
+        \begin{minipage}[c][14.5pt][c]{\dimexpr\textwidth-2\fboxsep\relax}%
+            \textbf{\small #1}%
+        \end{minipage}%
+    }%
+    \vspace{4pt}%
+}
+
+\newcommand{\projectheading}[3]{%
+    \vspace{5pt}%
+    \noindent%
+    \textbf{#1}%
+    \hspace{6pt}%
+    \textit{[#2]}%
+    \hfill%
+    \textit{#3}%
+    \par%
+    \vspace{2pt}%
+}
+
+%-----------------------------------------------------------
+% DOCUMENT
+%-----------------------------------------------------------
+\begin{document}
+
+%===========================================================
+% PAGE 1
+%===========================================================
+
+%-----------------------------------------------------------
+% HEADER
+%-----------------------------------------------------------
+\begin{center}
+{\fontsize{17.5}{21}\selectfont \textbf{KOPPISETTI HEMANTH NAGA VENKATA PHANIKUMAR}} \\[5pt]
+\textbf{B.Tech Information Technology Student \enspace $\vert$ \enspace Systems \& Full-Stack Developer} \\[5pt]
+Tadepalligudem, India
+\enspace $\vert$ \enspace
++91-9398459542
+\enspace $\vert$ \enspace
+\href{mailto:phanikumarkoppisetti01@gmail.com}{phanikumarkoppisetti01@gmail.com} \\[3pt]
+\href{https://github.com/phani-kumar-01}{github.com/phani-kumar-01}
+\enspace $\vert$ \enspace
+\href{https://www.linkedin.com/in/phanikumar001/}{linkedin.com/in/phanikumar001}
+\enspace $\vert$ \enspace
+\href{https://phani-kumar-01.github.io/portiflio/}{phani-kumar-01.github.io/portiflio}
+\end{center}
+
+\vspace{2pt}
+
+%-----------------------------------------------------------
+% EDUCATION
+%-----------------------------------------------------------
+\resheading{EDUCATION}
+
+\begin{tabularx}{\textwidth}{
+    @{}
+    >{\bfseries}p{1.8cm}
+    >{\raggedright\arraybackslash}p{4.3cm}
+    X
+    >{\raggedleft\arraybackslash}p{2.3cm}
+    @{}
+}
+\toprule
+\textbf{Degree} &
+\textbf{Specialization} &
+\textbf{Institute} &
+\textbf{Year} \\
+\midrule
+B.Tech &
+\textit{Information Technology} &
+Sasi Institute of Technology \& Engineering &
+2024--2028 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{5pt}
+\textbf{Academic Performance:}
+Sem 1: 6.60 \enspace $\vert$ \enspace
+Sem 2: 8.01 \enspace $\vert$ \enspace
+Sem 3: 7.95 \enspace $\vert$ \enspace
+Sem 4: 7.83
+\hfill
+\textbf{Current Status:} Semester 5
+
+%-----------------------------------------------------------
+% PROFILE
+%-----------------------------------------------------------
+\resheading{PROFILE}
+
+\begin{itemize}
+\item B.Tech Information Technology student focused on \textbf{Linux systems, kernel and hardware tooling, native C++ desktop applications, and full-stack web engineering}.
+\item Experienced in owning architecture end-to-end across \textbf{C/C++, Java, TypeScript, relational databases, safety-first privilege boundaries, and automated testing}.
+\item Seeking \textbf{Software Engineering, Systems, C++, Backend, or Full-Stack internships} to contribute to real-world engineering teams.
+\end{itemize}
+
+%-----------------------------------------------------------
+% TECHNICAL SKILLS
+%-----------------------------------------------------------
+\resheading{TECHNICAL SKILLS}
+
+\begin{itemize}
+\item \textbf{Languages:} C, C++, Java, TypeScript, SQL
+\item \textbf{Frameworks:} React, Node.js, Fastify, Qt / QML
+\item \textbf{Databases \& Tools:} PostgreSQL, MySQL, Linux, Git, Docker
+\item \textbf{Fundamentals:} Data Structures \& Algorithms, OOP, REST APIs, System Design
+\end{itemize}
+
+%-----------------------------------------------------------
+% FEATURED PROJECTS
+%-----------------------------------------------------------
+\resheading{PROJECTS}
+
+\projectheading
+{\href{https://github.com/phani-kumar-01/control-center}{Control Center}}
+{C / Linux / GTK4}
+{2026}
+\begin{itemize}
+\item Built a Linux hardware control center (kernel driver, systemd daemon, CLI, and GTK4 GUI) for the Acer Aspire 7 A715-79G covering dual fans, RGB keyboard backlight, power profiles, and battery charge limits.
+\item Patched \textbf{tuxedo-drivers} with DMI matching, \textit{clevo\_acpi hwmon} telemetry (fan RPM, temperature, PWM), and a \textbf{15-second in-kernel fan watchdog} that reverts to firmware auto mode if the daemon crashes.
+\item Delivered full-stack separation from ACPI/EC firmware calls through D-Bus and Polkit up to a desktop tray dashboard and emergency-reset tooling.
+\end{itemize}
+
+\projectheading
+{\href{https://github.com/phani-kumar-01/linux-manager}{Linux Manager}}
+{C++20 / Qt 6 / QML}
+{2026}
+\begin{itemize}
+\item Engineered a native Ubuntu/Debian desktop utility consolidating APT and Flatpak package management, security updates, systemd journal cleanup, and developer cache purges (\textit{node\_modules}, npm, yarn, pnpm).
+\item Enforced \textbf{allow-listed Polkit execution} using absolute binary paths only, symlink-safe deletion protecting critical system subtrees, and persistent local audit logging.
+\item Designed responsive QML components backed by asynchronous worker threads so heavy disk scans never freeze the user interface.
+\end{itemize}
+
+\projectheading
+{\href{https://github.com/phani-kumar-01/mocktest}{NPTEL Mock Exam Portal}}
+{TypeScript / React / Fastify / PostgreSQL}
+{2026}
+\begin{itemize}
+\item Architected a full-stack exam platform designed for \textbf{300 concurrent students} on campus LAN or cloud hosting using two stateless Fastify replicas, PostgreSQL 16, Docker Compose, and Nginx.
+\item Implemented server-authoritative shuffling, answer-key stripping on all student responses, \textbf{offline localStorage retry queues} for lab Wi-Fi drops, and single-active-session roll-number enforcement.
+\item Added live admin controls (start, stop, +5m/+10m deadline extensions), automated NPTEL composite scoring, and downloadable Excel/PDF scorecards.
+\end{itemize}
+
+\newpage
+
+%===========================================================
+% PAGE 2
+%===========================================================
+
+%-----------------------------------------------------------
+% ADDITIONAL PROJECTS
+%-----------------------------------------------------------
+\resheading{ADDITIONAL PROJECTS}
+
+\projectheading
+{\href{https://github.com/phani-kumar-01/ComplaintManagementSystem}{Online Complaint Management System}}
+{Java / JSP / Servlets / MySQL / Tomcat 9}
+{2025--2026}
+\begin{itemize}
+\item Built a 3-tier MVC campus grievance tracking platform with role-based access control for Admin and Department Staff (electricity, internet, hostel), packaged as a Maven WAR for Apache Tomcat 9.
+\item Added environment variable and JVM property database configuration with automatic default department and staff account provisioning.
+\end{itemize}
+
+\projectheading
+{\href{https://github.com/phani-kumar-01/RetroBox}{RetroBox}}
+{Angular / TypeScript / JSNES / RxJS}
+{2026}
+\begin{itemize}
+\item Built a browser-based NES emulator console wrapping \textit{jsnes} inside a modular Angular 22 workspace (\textit{core}, \textit{features}, \textit{shared}) with RxJS-driven controls and Vitest unit tests.
+\end{itemize}
+
+\projectheading
+{\href{https://github.com/phani-kumar-01/Flappy_CPP}{Flappy\_CPP}}
+{C++}
+{2026}
+\begin{itemize}
+\item Developed a desktop arcade game implementing physics, collision detection, scoring, and a structured real-time rendering loop in C++.
+\end{itemize}
+
+\projectheading
+{\href{https://phani-kumar-01.github.io/portiflio/}{Developer Portfolio}}
+{React / TypeScript / Vite / Framer Motion}
+{2026}
+\begin{itemize}
+\item Designed and shipped a signal-red and black interactive portfolio featuring a draggable radial clock interface, modular project case studies, responsive layouts, and clean asset bundling.
+\end{itemize}
+
+%-----------------------------------------------------------
+% RELEVANT COURSEWORK
+%-----------------------------------------------------------
+\resheading{RELEVANT COURSEWORK}
+
+\begin{itemize}
+\item \textbf{Computer Science:} Data Structures \& Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Organization, Software Engineering, Web Development
+\item \textbf{Mathematics:} Discrete Mathematics, Graph Theory, Optimization Techniques
+\end{itemize}
+
+%-----------------------------------------------------------
+% LEADERSHIP & ACTIVITIES
+%-----------------------------------------------------------
+\resheading{LEADERSHIP \& ACTIVITIES}
+
+\begin{itemize}
+\item \textbf{Event Operations \& Stage Coordinator -- Anveshana 2026 (Sasi Institute of Technology \& Engineering):}
+Managed stage operations, participant sequencing, event timings, stage transitions, and audio cues during the techno-cultural fest to keep live events running smoothly on schedule.
+
+\item \textbf{Hackathon -- Swarnandhra College of Engineering \& Technology:}
+Collaborated with a team to build a \textbf{Mini AutoGrade system} automating the evaluation of programming submissions under hackathon time constraints.
+
+\item \textbf{Project Expo -- Ramachandra College of Engineering, Eluru:}
+Built a \textbf{labour-management platform} connecting customers with nearby workers for specific jobs using an on-demand matching model.
+
+\item \textbf{Elite Leader -- College Activities:}
+Coordinated with student teams to plan and execute campus technical and cultural events.
+
+\item \textbf{Competitive Programming -- CodeChef:}
+Achieved a \textbf{1300 rating} through consistent participation in rated competitive programming contests.
+
+\item \textbf{Debate Competition:}
+Selected for the \textbf{semi-final round} in an inter-collegiate debate competition.
+\end{itemize}
+
+%-----------------------------------------------------------
+% AREAS OF INTEREST
+%-----------------------------------------------------------
+\resheading{AREAS OF INTEREST}
+
+\begin{itemize}
+\item Systems Engineering, Linux Kernel \& Drivers, C++ Development, Full-Stack Web Architecture, Backend Systems, and Developer Tools.
+\end{itemize}
+
+\end{document}

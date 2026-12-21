@@ -38,8 +38,8 @@ export function SketchButton({
         rel={rel}
         className={`${variantClass} ${className}`}
         style={style}
-        whileHover={{ y: -3, x: -1, boxShadow: '5px 5px 0px #1a1a1a' }}
-        whileTap={{ y: 0, x: 0, boxShadow: '2px 2px 0px #1a1a1a' }}
+        whileHover={{ y: -2 }}
+        whileTap={{ y: 0, scale: 0.98 }}
         transition={{ duration: 0.15 }}
       >
         {children}
@@ -52,9 +52,9 @@ export function SketchButton({
       type={type}
       onClick={onClick}
       className={`${variantClass} ${className}`}
-      style={{ border: 'none', ...style }}
-      whileHover={{ y: -3, x: -1, boxShadow: '5px 5px 0px #1a1a1a' }}
-      whileTap={{ y: 0, x: 0, boxShadow: '2px 2px 0px #1a1a1a' }}
+      style={style}
+      whileHover={{ y: -2 }}
+      whileTap={{ y: 0, scale: 0.98 }}
       transition={{ duration: 0.15 }}
     >
       {children}

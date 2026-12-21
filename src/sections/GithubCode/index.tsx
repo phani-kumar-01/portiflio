@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { SketchCard } from '@/components/ui/SketchCard'
 import { SketchButton } from '@/components/ui/SketchButton'
 import { SOCIAL_LINKS } from '@/config/socials'
 
@@ -7,7 +6,6 @@ interface RepoItem {
   name: string
   desc: string
   tags: string[]
-  stars?: string
   status: string
   githubUrl: string
 }
@@ -50,7 +48,7 @@ const REPOSITORIES: RepoItem[] = [
   },
   {
     name: 'Developer Portfolio',
-    desc: 'High-fidelity anime sketchbook developer portfolio with deep project case studies.',
+    desc: 'Signal-red & black experimental digital instrument portfolio with deep project case studies.',
     tags: ['React', 'TypeScript', 'Vite', 'Framer Motion', 'TailwindCSS'],
     status: 'Public Repo',
     githubUrl: 'https://github.com/phani-kumar-01/portiflio',
@@ -61,116 +59,73 @@ export function GithubCodeSection() {
   return (
     <section
       id="code"
+      className="dot-grid-dark"
       style={{
-        background: 'var(--paper)',
-        padding: 'clamp(80px, 12vh, 120px) 0',
-        borderBottom: '1.5px solid var(--ink)',
+        backgroundColor: '#050505',
+        padding: 'var(--section-pad) 0',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
       }}
     >
       <div className="container">
-        {/* Section Header */}
-        <div className="flex items-end justify-between gap-4 mb-10 flex-wrap">
+        <div className="flex items-end justify-between gap-4 mb-12 flex-wrap">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
           >
-            <div className="section-label">— OPEN SOURCE & CODE</div>
-            <h2 className="section-heading">GitHub Repositories</h2>
+            <div className="section-label">07 // OPEN SOURCE &amp; CODE</div>
+            <h2 className="section-heading">
+              GITHUB <span className="section-heading-red">REPOS</span>
+            </h2>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-          >
-            <SketchButton
-              variant="yellow"
-              href={SOCIAL_LINKS.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              View GitHub Profile ↗
-            </SketchButton>
-          </motion.div>
+          <SketchButton variant="primary" href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer">
+            View GitHub Profile ↗
+          </SketchButton>
         </div>
 
-        {/* Repositories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {REPOSITORIES.map((repo, idx) => (
-            <motion.div
+            <motion.a
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
+              href={repo.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              transition={{ duration: 0.35, delay: idx * 0.05 }}
+              className="studio-card flex flex-col justify-between"
+              style={{ padding: '22px', textDecoration: 'none', background: '#0a0a0a' }}
             >
-              <SketchCard rotate={idx % 2 === 0 ? -0.3 : 0.3} padding="22px" shadow="sm">
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-light)', textTransform: 'uppercase' }}>
-                    📦 {repo.status}
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--ink-light)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                    {repo.status}
                   </span>
-                  <a
-                    href={repo.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      fontFamily: 'var(--font-sketch)',
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      color: 'var(--ink)',
-                      textDecoration: 'underline',
-                    }}
-                  >
-                    View Code ↗
-                  </a>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--red)', fontWeight: 700 }}>
+                    ↗
+                  </span>
                 </div>
 
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-sketch)',
-                    fontSize: '22px',
-                    fontWeight: 700,
-                    color: 'var(--ink)',
-                    marginBottom: '8px',
-                  }}
-                >
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '21px', fontWeight: 700, color: 'var(--ink)', marginBottom: '8px' }}>
                   {repo.name}
                 </h3>
 
-                <p
-                  style={{
-                    fontSize: '13.5px',
-                    color: 'var(--ink-mid)',
-                    lineHeight: 1.6,
-                    marginBottom: '16px',
-                  }}
-                >
+                <p style={{ fontSize: '13.5px', color: 'var(--ink-mid)', lineHeight: 1.6, marginBottom: '18px' }}>
                   {repo.desc}
                 </p>
+              </div>
 
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {repo.tags.map((tag, tIdx) => (
-                    <span
-                      key={tIdx}
-                      style={{
-                        fontSize: '11px',
-                        fontWeight: 600,
-                        padding: '2px 7px',
-                        borderRadius: '2px',
-                        border: '1px solid var(--ink)',
-                        background: 'var(--yellow-bg)',
-                        color: 'var(--ink)',
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </SketchCard>
-            </motion.div>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {repo.tags.map((tag, tIdx) => (
+                  <span key={tIdx} className="sketch-tag sketch-tag-yellow" style={{ fontSize: '9.5px' }}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.a>
           ))}
         </div>
       </div>

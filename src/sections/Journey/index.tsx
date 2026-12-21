@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { SketchCard } from '@/components/ui/SketchCard'
 
 interface JourneyStep {
   year: string
@@ -20,24 +19,24 @@ const CHRONOLOGICAL_JOURNEY: JourneyStep[] = [
   },
   {
     year: '2025',
-    title: 'Built Software Projects & AI Experiments',
-    subtitle: 'Full-Stack Web & Desktop Apps',
-    desc: 'Built production 3-tier Java web apps (College Complaint System, Expense Tracker) and started experiments with local speech processing & AI models.',
-    tags: ['Java Servlets', 'MySQL', 'Desktop Apps', 'Python'],
+    title: 'Full-Stack Web & Desktop Foundations',
+    subtitle: 'Complaint Management System & Browser Tooling',
+    desc: 'Built the 3-tier Java Online Complaint Management System (JSP, Servlets, MySQL, Tomcat 9, Maven) and explored client-side TypeScript projects.',
+    tags: ['Java', 'Servlets', 'MySQL', 'Tomcat 9'],
   },
   {
     year: '2026',
-    title: 'Full-Stack, Linux & Local AI Systems',
-    subtitle: 'VAANI Speech Assistant & Systems Engineering',
-    desc: 'Architected VAANI 100% offline voice assistant (whisper + Ollama + Piper), expanded Linux workflow automation, and completed Deloitte Cyber simulation.',
-    tags: ['VAANI AI', 'faster-whisper', 'Linux', 'Cybersecurity'],
+    title: 'Systems Engineering & Scalable Web Platforms',
+    subtitle: 'Control Center, Linux Manager & MockTest Portal',
+    desc: 'Patched a Linux kernel hwmon driver with a 15s fan watchdog (C), built a Polkit-safe Qt 6 system manager (C++20), shipped the NPTEL Mock Exam Portal for 300 concurrent users (TypeScript), and built RetroBox (Angular / JSNES).',
+    tags: ['C / Kernel', 'C++20 / Qt 6', 'TypeScript', 'PostgreSQL'],
   },
   {
     year: 'NOW',
     title: 'Deeper Systems & Internship Preparation',
     subtitle: 'Preparing for Software Engineering Internships',
-    desc: 'Building production-grade local AI and full-stack applications while seeking software engineering internships and technical collaborations.',
-    tags: ['Internship Ready', 'AI Systems', 'Full Stack', 'Collaborations'],
+    desc: 'Hardening Linux system tools and full-stack platforms while seeking software engineering internships and hands-on technical collaborations.',
+    tags: ['Internship Ready', 'Systems', 'Full Stack', 'Collaborations'],
     current: true,
   },
 ]
@@ -46,12 +45,11 @@ export function JourneySection() {
   return (
     <section
       id="journey"
+      className="dot-grid-dark"
       style={{
-        background: 'var(--paper-2)',
-        padding: 'clamp(80px, 12vh, 120px) 0',
-        borderTop: '1.5px solid var(--ink)',
-        borderBottom: '1.5px solid var(--ink)',
-        position: 'relative',
+        backgroundColor: '#080808',
+        padding: 'var(--section-pad) 0',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
       }}
     >
       <div className="container">
@@ -61,106 +59,69 @@ export function JourneySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          style={{ marginBottom: '44px' }}
+          style={{ marginBottom: '48px' }}
         >
-          <div className="section-label">— LEARNING JOURNEY</div>
-          <h2 className="section-heading">Timeline & Progress</h2>
+          <div className="section-label">LEARNING JOURNEY</div>
+          <h2 className="section-heading">
+            TIMELINE &amp; <span className="section-heading-red">PROGRESS</span>
+          </h2>
         </motion.div>
 
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
-          <div style={{ position: 'relative', paddingLeft: '32px' }}>
-            {/* Vertical dashed timeline line */}
-            <div
+        <div className="flex flex-col gap-5">
+          {CHRONOLOGICAL_JOURNEY.map((step, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              className="studio-card grid grid-cols-1 md:grid-cols-12 gap-6 items-start"
               style={{
-                position: 'absolute',
-                top: '16px',
-                bottom: '16px',
-                left: '10px',
-                width: '2px',
-                borderLeft: '2px dashed var(--ink-light)',
+                padding: '28px',
+                background: step.current ? '#110606' : '#0b0b0b',
+                borderColor: step.current ? 'rgba(255, 0, 0, 0.55)' : 'rgba(255, 255, 255, 0.12)',
               }}
-            />
-
-            <div className="flex flex-col gap-8">
-              {CHRONOLOGICAL_JOURNEY.map((step, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.1 }}
-                  style={{ position: 'relative' }}
+            >
+              {/* Huge Year Marker */}
+              <div className="md:col-span-3 flex items-center gap-3">
+                <span
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontSize: 'clamp(36px, 4.5vw, 56px)',
+                    fontWeight: 700,
+                    lineHeight: 0.9,
+                    letterSpacing: '-0.04em',
+                    color: step.current ? 'var(--red)' : 'var(--ink)',
+                  }}
                 >
-                  {/* Circle marker on timeline */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: '-31px',
-                      top: '20px',
-                      width: '16px',
-                      height: '16px',
-                      borderRadius: '50%',
-                      background: step.current ? '#10b981' : 'var(--yellow)',
-                      border: '2px solid var(--ink)',
-                      boxShadow: '1px 1px 0px var(--ink)',
-                      zIndex: 2,
-                    }}
-                  />
+                  {step.year}
+                </span>
+                {step.current && (
+                  <span className="anim-pulse-red" style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--red)' }} />
+                )}
+              </div>
 
-                  <SketchCard rotate={idx % 2 === 0 ? -0.4 : 0.4} padding="24px" shadow={step.current ? 'md' : 'sm'}>
-                    <div className="flex items-start justify-between gap-3 mb-2 flex-wrap">
-                      <div>
-                        <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--ink)' }}>
-                          {step.title}
-                        </div>
-                        <div style={{ fontSize: '13px', color: 'var(--ink-light)', fontWeight: 600 }}>
-                          {step.subtitle}
-                        </div>
-                      </div>
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-sketch)',
-                          fontSize: '15px',
-                          fontWeight: 700,
-                          padding: '3px 10px',
-                          background: step.current ? 'var(--yellow)' : 'var(--yellow-bg)',
-                          border: '1.5px solid var(--ink)',
-                          borderRadius: '3px',
-                          color: 'var(--ink)',
-                          boxShadow: '1.5px 1.5px 0px var(--ink)',
-                        }}
-                      >
-                        {step.year}
-                      </span>
-                    </div>
-
-                    <p style={{ fontSize: '14.5px', color: 'var(--ink-mid)', lineHeight: 1.65, marginBottom: '14px' }}>
-                      {step.desc}
-                    </p>
-
-                    <div className="flex items-center gap-2 flex-wrap">
-                      {step.tags.map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          style={{
-                            fontSize: '11.5px',
-                            fontWeight: 600,
-                            padding: '2px 8px',
-                            borderRadius: '2px',
-                            border: '1px solid var(--ink-light)',
-                            background: 'var(--paper)',
-                            color: 'var(--ink)',
-                          }}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </SketchCard>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+              {/* Content */}
+              <div className="md:col-span-9">
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 700, color: 'var(--ink)', marginBottom: '4px' }}>
+                  {step.title}
+                </h3>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px', color: 'var(--red)', letterSpacing: '0.06em', marginBottom: '12px' }}>
+                  {step.subtitle}
+                </div>
+                <p style={{ fontSize: '14.5px', color: 'var(--ink-mid)', lineHeight: 1.65, marginBottom: '16px', maxWidth: 720 }}>
+                  {step.desc}
+                </p>
+                <div className="flex items-center gap-2 flex-wrap">
+                  {step.tags.map((tag, tIdx) => (
+                    <span key={tIdx} className="sketch-tag" style={{ fontSize: '10px' }}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

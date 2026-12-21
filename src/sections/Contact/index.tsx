@@ -1,414 +1,183 @@
 import { motion } from 'framer-motion'
 import { SOCIAL_LINKS, PROFILE_INFO } from '@/config/socials'
-import { SketchCard } from '@/components/ui/SketchCard'
 import { SketchButton } from '@/components/ui/SketchButton'
-import { Star4Point, WavyUnderline, ArrowCurved } from '@/components/ui/Doodles'
 
 export function ContactSection() {
   return (
     <section
       id="contact"
       style={{
-        background: 'var(--paper-2)',
-        padding: 'clamp(80px, 12vh, 120px) 0 40px',
-        borderTop: '1.5px solid var(--ink)',
+        backgroundColor: '#050505',
         position: 'relative',
       }}
     >
-      <div className="container">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          style={{ textAlign: 'center', marginBottom: '32px' }}
-        >
-          <div className="section-label">— GET IN TOUCH</div>
-          <h2 className="section-heading" style={{ fontSize: 'clamp(36px, 5.5vw, 64px)' }}>
-            Let's Connect
-          </h2>
-        </motion.div>
-
-        {/* Internship & Opportunities Availability Banner */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          style={{ maxWidth: 720, margin: '0 auto 36px', textAlign: 'center' }}
-        >
-          <div
-            style={{
-              padding: '16px 24px',
-              background: 'var(--yellow-bg)',
-              border: '1.5px solid var(--ink)',
-              borderRadius: '4px',
-              boxShadow: 'var(--shadow-sm)',
-            }}
-          >
-            <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
-              ✦ AVAILABILITY STATUS ✦
-            </div>
-            <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--ink)', fontFamily: 'var(--font-sketch)', marginBottom: '4px' }}>
-              OPEN TO: Software Engineering Internships · AI / Full-Stack Collaborations
-            </div>
-            <div style={{ fontSize: '13px', color: 'var(--ink-mid)' }}>
-              Currently a 3rd-year IT student at Sasi Institute of Technology & Engineering. Ready for summer 2026 roles & projects.
-            </div>
-          </div>
-        </motion.div>
-
-        {/* 1. Top 3 Info Cards (Email, Phone, Location) */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-            gap: '24px',
-            marginBottom: '32px',
-          }}
-        >
-          {/* Card 1: EMAIL */}
+      {/* Dramatic Signal Red CTA Band (echoing the hero instrument) */}
+      <div
+        className="dot-grid-red"
+        style={{
+          backgroundColor: '#ff0000',
+          padding: 'clamp(72px, 11vh, 120px) 0',
+          color: '#050505',
+        }}
+      >
+        <div className="container">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.1 }}
+            transition={{ duration: 0.45 }}
+            className="text-center flex flex-col items-center"
           >
-            <SketchCard rotate={-0.4} padding="28px 20px" shadow="sm" className="text-center h-full flex flex-col items-center justify-center">
-              <div
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '0.18em',
+                color: '#050505',
+                marginBottom: '14px',
+              }}
+            >
+              GET IN TOUCH
+            </div>
+
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(44px, 8vw, 96px)',
+                fontWeight: 700,
+                lineHeight: 0.9,
+                letterSpacing: '-0.04em',
+                color: '#050505',
+                textTransform: 'uppercase',
+                marginBottom: '20px',
+              }}
+            >
+              LET&apos;S CONNECT
+            </h2>
+
+            <p style={{ fontSize: '16px', fontWeight: 500, color: '#050505', maxWidth: 560, lineHeight: 1.55, marginBottom: '28px' }}>
+              OPEN TO: Software Engineering Internships · Systems &amp; Full-Stack Collaborations. Currently a 3rd-year IT student at {PROFILE_INFO.college}. Ready for summer 2026 roles &amp; projects.
+            </p>
+
+            <div className="flex items-center justify-center gap-4 flex-wrap">
+              <a
+                href={SOCIAL_LINKS.email}
                 style={{
-                  width: '46px',
-                  height: '46px',
-                  border: '1.5px solid var(--ink)',
-                  borderRadius: '3px',
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  background: 'var(--paper-2)',
-                  fontSize: '20px',
-                  marginBottom: '12px',
+                  gap: '8px',
+                  padding: '14px 28px',
+                  background: '#050505',
+                  color: '#ff0000',
+                  borderRadius: '4px',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
                 }}
               >
-                ✉️
-              </div>
-              <div style={{ fontFamily: 'var(--font-sketch)', fontSize: '20px', fontWeight: 700, color: 'var(--ink)', marginBottom: '4px' }}>
+                SEND AN EMAIL ✉
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.resume}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '14px 28px',
+                  background: 'transparent',
+                  color: '#050505',
+                  border: '1.5px solid #050505',
+                  borderRadius: '4px',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                }}
+              >
+                DOWNLOAD RESUME ↗
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Black Contact Console & Footer */}
+      <div className="dot-grid-dark" style={{ backgroundColor: '#050505', padding: '56px 0 36px' }}>
+        <div className="container">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+            <div className="studio-card" style={{ padding: '24px', background: '#0a0a0a' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--red)', letterSpacing: '0.14em', marginBottom: '8px' }}>
                 EMAIL
               </div>
               <a
                 href={SOCIAL_LINKS.email}
-                style={{
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  color: 'var(--ink-mid)',
-                  textDecoration: 'none',
-                  wordBreak: 'break-all',
-                }}
+                style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)', textDecoration: 'none', wordBreak: 'break-all' }}
               >
                 {SOCIAL_LINKS.emailRaw}
               </a>
-            </SketchCard>
-          </motion.div>
+            </div>
 
-          {/* Card 2: PHONE */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.18 }}
-          >
-            <SketchCard rotate={0.3} padding="28px 20px" shadow="sm" className="text-center h-full flex flex-col items-center justify-center">
-              <div
-                style={{
-                  width: '46px',
-                  height: '46px',
-                  border: '1.5px solid var(--ink)',
-                  borderRadius: '3px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: 'var(--paper-2)',
-                  fontSize: '20px',
-                  marginBottom: '12px',
-                }}
-              >
-                📞
-              </div>
-              <div style={{ fontFamily: 'var(--font-sketch)', fontSize: '20px', fontWeight: 700, color: 'var(--ink)', marginBottom: '4px' }}>
+            <div className="studio-card" style={{ padding: '24px', background: '#0a0a0a' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--red)', letterSpacing: '0.14em', marginBottom: '8px' }}>
                 PHONE
               </div>
               <a
                 href={SOCIAL_LINKS.phone}
-                style={{
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  color: 'var(--ink-mid)',
-                  textDecoration: 'none',
-                }}
+                style={{ fontSize: '15px', fontWeight: 600, color: 'var(--ink)', textDecoration: 'none' }}
               >
                 {SOCIAL_LINKS.phoneRaw}
               </a>
-            </SketchCard>
-          </motion.div>
+            </div>
 
-          {/* Card 3: LOCATION */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.26 }}
-          >
-            <SketchCard rotate={-0.3} padding="28px 20px" shadow="sm" className="text-center h-full flex flex-col items-center justify-center">
-              <div
-                style={{
-                  width: '46px',
-                  height: '46px',
-                  border: '1.5px solid var(--ink)',
-                  borderRadius: '3px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: 'var(--paper-2)',
-                  fontSize: '20px',
-                  marginBottom: '12px',
-                }}
-              >
-                📍
-              </div>
-              <div style={{ fontFamily: 'var(--font-sketch)', fontSize: '20px', fontWeight: 700, color: 'var(--ink)', marginBottom: '4px' }}>
+            <div className="studio-card" style={{ padding: '24px', background: '#0a0a0a' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--red)', letterSpacing: '0.14em', marginBottom: '8px' }}>
                 LOCATION
               </div>
-              <span style={{ fontSize: '14px', color: 'var(--ink-mid)' }}>
+              <span style={{ fontSize: '15px', fontWeight: 600, color: 'var(--ink)' }}>
                 {PROFILE_INFO.location}
               </span>
-            </SketchCard>
-          </motion.div>
-        </div>
-
-        {/* 2. Large CONNECT WITH ME Panel */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.2 }}
-          style={{ position: 'relative', marginBottom: '48px' }}
-        >
-          <div style={{ position: 'absolute', left: '-32px', top: '40%', opacity: 0.4, display: 'none' }} className="lg:block">
-            <ArrowCurved size={40} color="var(--ink)" />
+            </div>
           </div>
 
-          <SketchCard padding="clamp(28px, 4vw, 40px) 24px" shadow="md" className="relative text-center">
-            <div style={{ position: 'absolute', top: 14, right: 18, opacity: 0.6 }}>
-              <Star4Point size={24} color="var(--ink)" />
-            </div>
-
-            <h3
-              style={{
-                fontFamily: 'var(--font-sketch)',
-                fontSize: '26px',
-                fontWeight: 700,
-                color: 'var(--ink)',
-                marginBottom: '4px',
-              }}
-            >
-              CONNECT WITH ME
-            </h3>
-
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '28px' }}>
-              <WavyUnderline width={140} color="var(--yellow)" />
-            </div>
-
-            {/* 3 Social Buttons */}
-            <div className="flex items-center justify-center gap-8 md:gap-14 flex-wrap">
-              {/* GitHub */}
-              <a
-                href={SOCIAL_LINKS.github}
-                target="_blank"
-                rel="noreferrer"
-                style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}
-              >
-                <div
-                  style={{
-                    width: '54px',
-                    height: '54px',
-                    border: '2px solid var(--ink)',
-                    borderRadius: '4px',
-                    boxShadow: '3px 3px 0px var(--ink)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    background: 'var(--white)',
-                    fontSize: '24px',
-                    transition: 'transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.transform = 'translate(-2px, -2px)'
-                    e.currentTarget.style.boxShadow = '5px 5px 0px var(--ink)'
-                    e.currentTarget.style.background = 'var(--yellow-bg)'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.transform = 'translate(0, 0)'
-                    e.currentTarget.style.boxShadow = '3px 3px 0px var(--ink)'
-                    e.currentTarget.style.background = 'var(--white)'
-                  }}
-                >
-                  🐙
-                </div>
-                <span style={{ fontFamily: 'var(--font-sketch)', fontSize: '16px', fontWeight: 700, color: 'var(--ink)' }}>
-                  GitHub
-                </span>
-              </a>
-
-              {/* LinkedIn */}
-              <a
-                href={SOCIAL_LINKS.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}
-              >
-                <div
-                  style={{
-                    width: '54px',
-                    height: '54px',
-                    border: '2px solid var(--ink)',
-                    borderRadius: '4px',
-                    boxShadow: '3px 3px 0px var(--ink)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    background: 'var(--white)',
-                    fontSize: '24px',
-                    transition: 'transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.transform = 'translate(-2px, -2px)'
-                    e.currentTarget.style.boxShadow = '5px 5px 0px var(--ink)'
-                    e.currentTarget.style.background = 'var(--yellow-bg)'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.transform = 'translate(0, 0)'
-                    e.currentTarget.style.boxShadow = '3px 3px 0px var(--ink)'
-                    e.currentTarget.style.background = 'var(--white)'
-                  }}
-                >
-                  💼
-                </div>
-                <span style={{ fontFamily: 'var(--font-sketch)', fontSize: '16px', fontWeight: 700, color: 'var(--ink)' }}>
-                  LinkedIn
-                </span>
-              </a>
-
-              {/* LeetCode */}
-              <a
-                href={SOCIAL_LINKS.leetcode}
-                target="_blank"
-                rel="noreferrer"
-                style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}
-              >
-                <div
-                  style={{
-                    width: '54px',
-                    height: '54px',
-                    border: '2px solid var(--ink)',
-                    borderRadius: '4px',
-                    boxShadow: '3px 3px 0px var(--ink)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    background: 'var(--white)',
-                    fontSize: '24px',
-                    transition: 'transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.transform = 'translate(-2px, -2px)'
-                    e.currentTarget.style.boxShadow = '5px 5px 0px var(--ink)'
-                    e.currentTarget.style.background = 'var(--yellow-bg)'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.transform = 'translate(0, 0)'
-                    e.currentTarget.style.boxShadow = '3px 3px 0px var(--ink)'
-                    e.currentTarget.style.background = 'var(--white)'
-                  }}
-                >
-                  ⚡
-                </div>
-                <span style={{ fontFamily: 'var(--font-sketch)', fontSize: '16px', fontWeight: 700, color: 'var(--ink)' }}>
-                  LeetCode
-                </span>
-              </a>
-            </div>
-          </SketchCard>
-        </motion.div>
-
-        {/* 3. Call to Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.25 }}
-          className="text-center flex flex-col items-center gap-5 mb-16"
-        >
-          <p style={{ fontSize: '16px', color: 'var(--ink)', margin: 0 }}>
-            Looking for a{' '}
-            <span
-              style={{
-                fontWeight: 700,
-                borderBottom: '2px solid var(--ink)',
-                paddingBottom: '1px',
-                background: 'var(--yellow-bg)',
-              }}
-            >
-              passionate developer
-            </span>{' '}
-            to join your engineering team?
-          </p>
-
-          <div className="flex items-center gap-4 flex-wrap justify-center">
-            <SketchButton
-              variant="primary"
-              href={SOCIAL_LINKS.email}
-              style={{
-                padding: '14px 30px',
-                fontSize: '15px',
-                boxShadow: '5px 5px 0px var(--ink)',
-              }}
-            >
-              SEND ME AN EMAIL ✉
+          <div className="flex items-center justify-center gap-3 flex-wrap mb-12">
+            <SketchButton variant="default" href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer">
+              GitHub ↗
             </SketchButton>
-
-            <SketchButton
-              variant="yellow"
-              href={SOCIAL_LINKS.resume}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                padding: '14px 30px',
-                fontSize: '15px',
-                boxShadow: '5px 5px 0px var(--ink)',
-              }}
-            >
-              DOWNLOAD RESUME 📄 ↗
+            <SketchButton variant="default" href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn ↗
+            </SketchButton>
+            <SketchButton variant="default" href={SOCIAL_LINKS.leetcode} target="_blank" rel="noreferrer">
+              LeetCode ↗
             </SketchButton>
           </div>
-        </motion.div>
 
-        {/* 4. Footer Line */}
-        <div
-          style={{
-            borderTop: '1.5px solid var(--ink)',
-            paddingTop: '24px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '12px',
-          }}
-        >
-          <div style={{ fontFamily: 'var(--font-sketch)', fontSize: '15px', color: 'var(--ink-mid)' }}>
-            © 2026 {PROFILE_INFO.fullName} · {PROFILE_INFO.college}
-          </div>
-          <div style={{ fontFamily: 'var(--font-sketch)', fontSize: '14px', color: 'var(--ink-light)' }}>
-            Tadepalligudem, India · 2026
+          {/* Footer line */}
+          <div
+            style={{
+              borderTop: '1px solid rgba(255, 255, 255, 0.12)',
+              paddingTop: '24px',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '12px',
+            }}
+          >
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px', color: 'var(--ink-mid)' }}>
+              © 2026 {PROFILE_INFO.fullName} · {PROFILE_INFO.college}
+            </div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px', color: 'var(--red)' }}>
+              {PROFILE_INFO.location} · 2026
+            </div>
           </div>
         </div>
       </div>

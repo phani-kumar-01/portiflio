@@ -1,96 +1,125 @@
 @import "tailwindcss";
 
 /* ============================================================
-   PHANI PORTFOLIO — HAND-DRAWN SKETCHBOOK DESIGN SYSTEM 2026
+   PHANI.DEV — PETRILLO.STUDIO-INSPIRED SIGNAL RED & BLACK SYSTEM
+   Experimental Digital Instrument Aesthetic
    ============================================================ */
 
 :root {
-  /* Paper */
-  --paper:     #f8f6f1;
-  --paper-2:   #f0ece3;
-  --white:     #ffffff;
+  /* Signal Red & Pitch Black Palette */
+  --red:          #ff0000;
+  --red-bright:   #ff1a1a;
+  --red-deep:     #b30000;
+  --red-soft:     rgba(255, 0, 0, 0.14);
+  --red-border:   rgba(255, 0, 0, 0.38);
 
-  /* Ink */
-  --ink:       #1a1a1a;
-  --ink-mid:   #444444;
-  --ink-light: #888888;
+  --black:        #050505;
+  --black-pure:   #000000;
+  --surface:      #0a0a0a;
+  --surface-2:    #111111;
+  --surface-3:    #181818;
 
-  /* Yellow accent */
-  --yellow:      #f5c518;
-  --yellow-bg:   #fef9e7;
-  --yellow-dark: #c9a006;
+  /* Compatibility tokens mapped to dark instrument theme */
+  --paper:        #050505;
+  --paper-2:      #0a0a0a;
+  --white:        #0e0e0e;
 
-  /* Hard offset shadows — no blur, pure ink */
-  --shadow-xs: 2px 2px 0px var(--ink);
-  --shadow-sm: 3px 3px 0px var(--ink);
-  --shadow-md: 5px 5px 0px var(--ink);
-  --shadow-lg: 7px 7px 0px var(--ink);
+  --ink:          #f5f5f5;
+  --ink-mid:      #a8a8a8;
+  --ink-light:    #737373;
 
-  /* Borders */
-  --border-thin:    1.5px solid var(--ink);
-  --border-regular: 2px solid var(--ink);
+  /* Accent remapped to Signal Red */
+  --yellow:       #ff0000;
+  --yellow-bg:    rgba(255, 0, 0, 0.12);
+  --yellow-dark:  #ff2626;
 
-  /* Typography */
-  --font-sketch:  'Caveat', cursive;
-  --font-hand:    'Patrick Hand', cursive;
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-body:    'Inter', system-ui, sans-serif;
-  --font-nav:     'Caveat', cursive;
+  /* Instrument borders & clean flat shadows */
+  --border-thin:    1px solid rgba(255, 255, 255, 0.14);
+  --border-regular: 1px solid rgba(255, 255, 255, 0.22);
+  --shadow-xs: 0 0 0 1px rgba(255, 0, 0, 0.18);
+  --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 24px 72px rgba(255, 0, 0, 0.12);
+
+  /* Typography — Clash Grotesk + Inter + JetBrains Mono */
+  --font-display: 'Clash Grotesk', 'Inter', system-ui, sans-serif;
+  --font-sketch:  'Clash Grotesk', 'Inter', system-ui, sans-serif;
+  --font-hand:    'Clash Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-nav:     'Clash Grotesk', 'Inter', sans-serif;
 
   /* Layout */
-  --section-pad:    clamp(80px, 12vh, 120px);
-  --container-max:  1200px;
-  --container-pad:  clamp(20px, 5vw, 80px);
+  --section-pad:    clamp(80px, 11vh, 130px);
+  --container-max:  1320px;
+  --container-pad:  clamp(20px, 4vw, 64px);
 }
 
-/* ---- Reset ---- */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ---- Reset (inside @layer base so Tailwind utilities work properly) ---- */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  background: var(--paper);
+  background: var(--black);
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-body);
-  background: var(--paper);
+  background: var(--black);
   color: var(--ink);
   overflow-x: hidden;
-  cursor: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (max-width: 768px) {
-  body { cursor: auto; }
-  .cursor { display: none !important; }
-}
-
-/* ---- Selection — Manga Ink & Dynamic Palette Accent ---- */
+/* ---- Selection ---- */
 ::selection {
-  background: var(--selection-bg, var(--ink));
-  color: var(--selection-color, var(--yellow));
-  text-shadow: 0 0 1px var(--selection-color, var(--yellow));
+  background: var(--red);
+  color: #000000;
 }
 
 ::-moz-selection {
-  background: var(--selection-bg, var(--ink));
-  color: var(--selection-color, var(--yellow));
-  text-shadow: 0 0 1px var(--selection-color, var(--yellow));
+  background: var(--red);
+  color: #000000;
 }
 
 /* ---- Scrollbar ---- */
 ::-webkit-scrollbar       { width: 5px; }
-::-webkit-scrollbar-track { background: var(--paper); }
-::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 0; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* ---- Dot-matrix architectural grids ---- */
+.dot-grid-red {
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 1.5px, transparent 1.6px);
+  background-size: 88px 88px;
+}
+
+.dot-grid-dark {
+  background-image: radial-gradient(circle, rgba(255, 0, 0, 0.42) 1px, transparent 1.1px);
+  background-size: 88px 88px;
+}
+
+@media (max-width: 768px) {
+  .dot-grid-red {
+    background-size: 56px 56px;
+  }
+  .dot-grid-dark {
+    background-size: 56px 56px;
+  }
+}
 
 /* ---- Typography helpers ---- */
-.font-sketch { font-family: var(--font-sketch); }
+.font-display { font-family: var(--font-display); }
+.font-sketch  { font-family: var(--font-display); }
+.font-mono    { font-family: var(--font-mono); }
 
 /* ---- Layout ---- */
 .container {
@@ -99,199 +128,194 @@ body {
   padding: 0 var(--container-pad);
 }
 
-/* ---- SKETCH CARD — core primitive ---- */
+/* ---- Instrument Panel / Card primitive ---- */
+.studio-card,
 .sketch-card {
-  background: var(--white);
-  border: var(--border-thin);
-  box-shadow: var(--shadow-sm);
-  border-radius: 3px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
   position: relative;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+}
+
+.studio-card:hover,
+.sketch-card:hover {
+  border-color: rgba(255, 0, 0, 0.55);
 }
 
 .sketch-card-paper {
-  background: var(--paper);
-  border: var(--border-thin);
-  box-shadow: var(--shadow-sm);
-  border-radius: 3px;
+  background: var(--surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
   position: relative;
 }
 
-/* ---- Section labels ---- */
+/* ---- Section labels & headings ---- */
 .section-label {
-  font-family: var(--font-sketch);
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--ink-light);
-  letter-spacing: 0.02em;
-  margin-bottom: 6px;
-}
-
-.section-heading {
-  font-family: var(--font-sketch);
-  font-size: clamp(38px, 6vw, 68px);
-  font-weight: 700;
-  line-height: 1.0;
-  color: var(--ink);
-}
-
-/* ---- Ink tag / badge ---- */
-.sketch-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border: 1.5px solid var(--ink);
-  border-radius: 2px;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
-  color: var(--ink);
-  background: var(--white);
-  letter-spacing: 0.04em;
-  font-family: var(--font-body);
-}
-
-.sketch-tag-yellow {
-  background: var(--yellow-bg);
-  border-color: var(--yellow-dark);
-  color: var(--ink);
-}
-
-.sketch-tag-filled {
-  background: var(--ink);
-  color: var(--white);
-}
-
-/* ---- Ink divider ---- */
-.ink-divider {
-  width: 100%;
-  height: 1.5px;
-  background: var(--ink);
-}
-
-/* ---- Custom Cursor — ink style ---- */
-.cursor {
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  mix-blend-mode: multiply;
-}
-
-.cursor__dot {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 8px; height: 8px;
-  background: var(--ink);
-  border-radius: 50%;
-  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
-}
-
-.cursor__ring {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 32px; height: 32px;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
-}
-
-.cursor--hover .cursor__dot {
-  width: 5px; height: 5px;
-  background: var(--yellow-dark);
-}
-
-.cursor--hover .cursor__ring {
-  width: 48px; height: 48px;
-  border-color: var(--yellow-dark);
-}
-
-/* ---- Animations ---- */
-@keyframes floatDoodle {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50%       { transform: translateY(-7px) rotate(3deg); }
-}
-
-@keyframes drawLine {
-  from { stroke-dashoffset: 100; }
-  to   { stroke-dashoffset: 0; }
-}
-
-.anim-float { animation: floatDoodle 4s ease-in-out infinite; }
-
-/* ---- Sketch button base ---- */
-.sketch-btn {
+  color: var(--red);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 24px;
-  border: var(--border-regular);
-  background: var(--white);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 14px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.5vw, 68px);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
-  cursor: none;
-  border-radius: 3px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  color: var(--ink);
+}
+
+.section-heading-red {
+  color: var(--red);
+}
+
+/* ---- Tags / Badges ---- */
+.sketch-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-mid);
+  background: rgba(255, 255, 255, 0.03);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+.sketch-tag-yellow {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+  color: var(--red-bright);
+}
+
+.sketch-tag-filled {
+  background: var(--red);
+  border-color: var(--red);
+  color: #000000;
+  font-weight: 700;
+}
+
+/* ---- Dividers ---- */
+.ink-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---- Buttons ---- */
+.sketch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
   text-decoration: none;
 }
 
 .sketch-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-md);
-  background: var(--yellow-bg);
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(255, 0, 0, 0.06);
+  transform: translateY(-2px);
 }
 
 .sketch-btn-primary {
-  background: var(--ink);
-  color: var(--white);
+  background: var(--red);
+  border-color: var(--red);
+  color: #000000;
+  font-weight: 700;
 }
 
 .sketch-btn-primary:hover {
-  background: var(--ink);
-  color: var(--yellow);
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-md);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+  transform: translateY(-2px);
 }
 
 .sketch-btn-yellow {
-  background: var(--yellow);
-  color: var(--ink);
+  background: #141414;
+  border-color: var(--red-border);
+  color: var(--red);
 }
 
 .sketch-btn-yellow:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-md);
-  background: var(--yellow-dark);
-  color: var(--white);
+  background: var(--red);
+  border-color: var(--red);
+  color: #000000;
+  transform: translateY(-2px);
 }
 
-/* ---- Corner marks decoration ---- */
-.has-corners {
-  position: relative;
+/* ---- Animations ---- */
+@keyframes floatDoodle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
 }
 
-.has-corners::before,
-.has-corners::after {
+@keyframes pulseRed {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.85); }
+}
+
+.anim-float { animation: floatDoodle 4s ease-in-out infinite; }
+.anim-pulse-red { animation: pulseRed 2s ease-in-out infinite; }
+
+/* Petrillo-style circular aperture badge */
+.aperture-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, var(--red) 0%, rgba(255,0,0,0.45) 26%, rgba(0,0,0,0.9) 62%, #000 100%);
+}
+
+.aperture-halo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 32%, rgba(255,0,0,0.95) 68%, var(--red) 100%);
+}
+
+.aperture-block {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aperture-block::after {
   content: '';
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-}
-
-.has-corners::before {
-  top: -3px; left: -3px;
-  border-top: 2px solid var(--ink);
-  border-left: 2px solid var(--ink);
-}
-
-.has-corners::after {
-  bottom: -3px; right: -3px;
-  border-bottom: 2px solid var(--ink);
-  border-right: 2px solid var(--ink);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #050505;
 }

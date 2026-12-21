@@ -1,183 +1,232 @@
 import { motion } from 'framer-motion'
-import { SketchCard } from '@/components/ui/SketchCard'
 import { getAssetUrl } from '@/utils/asset'
 
-interface CreativeCard {
-  title: string
-  tools: string
+interface CreativeTool {
+  name: string
+  code: string
+  discipline: string
   desc: string
   tags: string[]
   image: string
 }
 
-const CREATIVE_DISCIPLINES: CreativeCard[] = [
+const CREATIVE_CATEGORIES: {
+  title: string
+  summary: string
+  cols: string
+  tools: CreativeTool[]
+}[] = [
   {
-    title: '3D Art & Environments',
-    tools: 'Blender 3D',
-    desc: '3D asset modeling, hard-surface objects, procedural shading, and atmospheric environment lighting.',
-    tags: ['modeling', 'shading', 'lighting'],
-    image: '/assets/projects/grav_airgapped_ai_1787407185890.png',
+    title: 'VIDEO & MOTION',
+    summary: 'Motion graphics, timeline editing, velocity cuts, and keyframe animation.',
+    cols: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+    tools: [
+      {
+        name: 'After Effects',
+        code: 'Ae',
+        discipline: 'Motion Graphics & VFX',
+        desc: 'Kinetic typography, dynamic title sequences, compositing, and beat-synced AMV editing.',
+        tags: ['motion graphics', 'compositing', 'AMV'],
+        image: '/assets/projects/grav_semantic_extraction_1787407197702.png',
+      },
+      {
+        name: 'Premiere Pro',
+        code: 'Pr',
+        discipline: 'Video Editing & Grading',
+        desc: 'Multi-track timeline editing, pacing, color grading, audio mixing, and H.265 delivery.',
+        tags: ['editing', 'color grading', 'audio sync'],
+        image: '/assets/projects/beyond_video.jpg',
+      },
+      {
+        name: 'CapCut',
+        code: 'Cc',
+        discipline: 'Short-Form & Velocity',
+        desc: 'Fast-turnaround vertical edits, speed ramping, beat-locked cuts, and transitions.',
+        tags: ['velocity', 'speed ramps', 'short-form'],
+        image: '/assets/projects/grav_engineering_loop_1787407170642.png',
+      },
+      {
+        name: 'Alight Motion',
+        code: 'Am',
+        discipline: 'Mobile Motion & Keyframes',
+        desc: 'Custom bezier easing curves, vector shape animation, camera shakes, and layered edits.',
+        tags: ['keyframes', 'easing', 'transitions'],
+        image: '/assets/projects/grav_airgapped_ai_1787407185890.png',
+      },
+    ],
   },
   {
-    title: 'Motion Graphics',
-    tools: 'After Effects',
-    desc: 'Typography motion, dynamic title sequences, visual effects compositing, and anime AMV editing.',
-    tags: ['motion graphics', 'AMV editing', 'compositing'],
-    image: '/assets/projects/grav_semantic_extraction_1787407197702.png',
-  },
-  {
-    title: 'Video Production & Editing',
-    tools: 'Premiere Pro',
-    desc: 'Velocity video editing, color grading, audio sync, and H.265/HEVC export optimization.',
-    tags: ['velocity editing', 'color grading', 'H.265 delivery'],
-    image: '/assets/projects/grav_engineering_loop_1787407170642.png',
-  },
-  {
-    title: 'UI/UX Design Systems',
-    tools: 'Figma',
-    desc: 'Component-driven layout design, wireframing, high-fidelity prototypes, and dark UI design systems.',
-    tags: ['UI systems', 'prototyping', 'wireframes'],
-    image: '/assets/projects/media__1787407450299.png',
+    title: '3D & VECTOR DESIGN',
+    summary: 'Hard-surface 3D modeling, studio lighting, and scalable vector identity work.',
+    cols: 'grid-cols-1 md:grid-cols-2',
+    tools: [
+      {
+        name: 'Blender',
+        code: 'Bl',
+        discipline: '3D Modeling & Lighting',
+        desc: 'Hard-surface asset modeling, procedural shader networks, and dramatic studio lighting.',
+        tags: ['modeling', 'shading', 'lighting'],
+        image: '/assets/projects/beyond_3d.jpg',
+      },
+      {
+        name: 'Adobe Illustrator',
+        code: 'Ai',
+        discipline: 'Vector Design & Identity',
+        desc: 'Geometric marks, custom icons, monograms, posters, and scalable vector design systems.',
+        tags: ['vector art', 'logos', 'identity'],
+        image: '/assets/projects/beyond_uiux.jpg',
+      },
+    ],
   },
 ]
-
-const ROTATIONS = [-0.4, 0.4, -0.3, 0.3]
 
 export function BeyondSection() {
   return (
     <section
       id="beyond"
+      className="dot-grid-dark"
       style={{
-        background: 'var(--paper)',
-        padding: 'clamp(80px, 12vh, 120px) 0',
-        position: 'relative',
+        backgroundColor: '#080808',
+        padding: 'var(--section-pad) 0',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
       }}
     >
       <div className="container">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          style={{ marginBottom: '44px' }}
+          className="mb-14"
         >
-          <div className="section-label">— creative media</div>
-          <h2 className="section-heading">Beyond Code</h2>
-          <p style={{ fontSize: '15px', color: 'var(--ink-mid)', maxWidth: '500px', marginTop: '6px' }}>
-            Complementing software engineering with 3D design, motion graphics, video production, and UI prototyping.
+          <div className="section-label">CREATIVE MEDIA</div>
+          <h2 className="section-heading">
+            BEYOND <span className="section-heading-red">CODE</span>
+          </h2>
+          <p style={{ fontSize: '15px', color: 'var(--ink-mid)', maxWidth: 540, marginTop: '12px', lineHeight: 1.6 }}>
+            Creative tools organized by discipline alongside software engineering.
           </p>
         </motion.div>
 
-        {/* 2x2 Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 460px), 1fr))',
-            gap: '28px',
-          }}
-        >
-          {CREATIVE_DISCIPLINES.map((item, idx) => (
+        <div className="flex flex-col gap-12">
+          {CREATIVE_CATEGORIES.map((category, catIdx) => (
             <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
+              key={category.title}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              transition={{ duration: 0.4, delay: catIdx * 0.08 }}
             >
-              <SketchCard
-                rotate={ROTATIONS[idx % ROTATIONS.length]}
-                padding="0px"
-                shadow="sm"
-                className="overflow-hidden h-full flex flex-col justify-between"
+              {/* Category Header */}
+              <div
+                className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 mb-6"
+                style={{ borderBottom: '1px solid rgba(255, 0, 0, 0.35)' }}
               >
-                <div>
-                  {/* Image container with ink border */}
-                  <div
-                    style={{
-                      height: '180px',
-                      overflow: 'hidden',
-                      borderBottom: '1.5px solid var(--ink)',
-                      background: 'var(--paper-2)',
-                    }}
-                  >
-                    <img
-                      src={getAssetUrl(item.image)}
-                      alt={item.title}
-                      loading="lazy"
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        filter: 'contrast(1.05)',
-                        transition: 'transform 0.3s ease',
-                      }}
-                      className="hover:scale-105"
-                    />
-                  </div>
-
-                  {/* Content area */}
-                  <div style={{ padding: '20px' }}>
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        padding: '2px 8px',
-                        background: 'var(--yellow)',
-                        border: '1px solid var(--ink)',
-                        borderRadius: '2px',
-                        marginBottom: '8px',
-                        fontFamily: 'var(--font-sketch)',
-                      }}
-                    >
-                      {item.tools}
-                    </span>
-
-                    <h3
-                      style={{
-                        fontFamily: 'var(--font-sketch)',
-                        fontSize: '22px',
-                        fontWeight: 700,
-                        color: 'var(--ink)',
-                        margin: '0 0 6px',
-                      }}
-                    >
-                      {item.title}
-                    </h3>
-
-                    <p style={{ fontSize: '14px', color: 'var(--ink-mid)', lineHeight: 1.6, margin: '0 0 14px' }}>
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-
-                <div
+                <h3
                   style={{
-                    padding: '12px 20px',
-                    borderTop: '1px dashed var(--ink-light)',
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '6px',
+                    fontFamily: 'var(--font-display)',
+                    fontSize: 'clamp(22px, 2.5vw, 28px)',
+                    fontWeight: 700,
+                    color: 'var(--ink)',
+                    letterSpacing: '-0.01em',
                   }}
                 >
-                  {item.tags.map((tag, tIdx) => (
-                    <span
-                      key={tIdx}
-                      style={{
-                        fontSize: '11px',
-                        color: 'var(--ink-mid)',
-                        background: 'var(--paper-2)',
-                        padding: '2px 7px',
-                        borderRadius: '2px',
-                        border: '1px solid var(--ink-light)',
-                      }}
+                  {category.title}
+                </h3>
+                <span style={{ fontSize: '13.5px', color: 'var(--ink-light)' }}>
+                  {category.summary}
+                </span>
+              </div>
+
+              {/* Category Grid */}
+              <div className={`grid ${category.cols} gap-6`}>
+                {category.tools.map((item) => (
+                  <article
+                    key={item.name}
+                    className="studio-card overflow-hidden flex flex-col justify-between"
+                    style={{ background: '#0b0b0b' }}
+                  >
+                    <div>
+                      <div
+                        style={{
+                          height: category.tools.length === 2 ? '210px' : '155px',
+                          overflow: 'hidden',
+                          borderBottom: '1px solid rgba(255,255,255,0.08)',
+                          background: '#000',
+                          position: 'relative',
+                        }}
+                      >
+                        <img
+                          src={getAssetUrl(item.image)}
+                          alt={item.name}
+                          loading="lazy"
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            filter: 'contrast(1.08) brightness(0.84)',
+                            transition: 'transform 0.35s ease',
+                          }}
+                          className="hover:scale-105"
+                        />
+                        <span
+                          style={{
+                            position: 'absolute',
+                            top: 12,
+                            left: 12,
+                            width: 36,
+                            height: 36,
+                            borderRadius: '6px',
+                            background: '#050505',
+                            border: '1px solid #ff0000',
+                            color: '#ff0000',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontFamily: 'var(--font-display)',
+                            fontSize: '14px',
+                            fontWeight: 700,
+                          }}
+                        >
+                          {item.code}
+                        </span>
+                      </div>
+
+                      <div style={{ padding: '20px' }}>
+                        <div
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '10px',
+                            color: 'var(--red)',
+                            letterSpacing: '0.1em',
+                            textTransform: 'uppercase',
+                            marginBottom: '6px',
+                          }}
+                        >
+                          {item.discipline}
+                        </div>
+                        <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '21px', fontWeight: 700, color: 'var(--ink)', marginBottom: '8px' }}>
+                          {item.name}
+                        </h4>
+                        <p style={{ fontSize: '13.5px', color: 'var(--ink-mid)', lineHeight: 1.55 }}>
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div
+                      className="flex flex-wrap gap-1.5"
+                      style={{ padding: '14px 20px', borderTop: '1px solid rgba(255,255,255,0.08)' }}
                     >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              </SketchCard>
+                      {item.tags.map((tag) => (
+                        <span key={tag} className="sketch-tag" style={{ fontSize: '10px' }}>
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>

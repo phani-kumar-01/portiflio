@@ -3,11 +3,11 @@ import React from 'react'
 
 interface SketchCardProps {
   children: React.ReactNode
-  rotate?: number        // subtle rotation in deg, e.g. -0.5
+  rotate?: number        // ignored in Swiss instrument layout, kept for API compat
   className?: string
   style?: React.CSSProperties
-  hover?: boolean        // enable lift-on-hover
-  paper?: boolean        // use paper bg instead of white
+  hover?: boolean        // enable border/lift on hover
+  paper?: boolean        // use secondary surface bg
   shadow?: 'sm' | 'md' | 'lg' | 'none'
   onClick?: () => void
   padding?: string
@@ -15,43 +15,30 @@ interface SketchCardProps {
 
 export function SketchCard({
   children,
-  rotate = 0,
   className = '',
   style,
   hover = true,
   paper = false,
-  shadow = 'sm',
   onClick,
   padding,
 }: SketchCardProps) {
-  const shadowMap = {
-    sm: '3px 3px 0px #1a1a1a',
-    md: '5px 5px 0px #1a1a1a',
-    lg: '7px 7px 0px #1a1a1a',
-    none: 'none',
-  }
-
   return (
     <motion.div
       onClick={onClick}
       initial={false}
-      animate={{ rotate }}
       whileHover={
         hover
           ? {
-              y: -4,
-              x: 1,
-              rotate: rotate * 0.25,
-              boxShadow: '6px 6px 0px #1a1a1a',
+              y: -3,
+              borderColor: 'rgba(255, 0, 0, 0.55)',
             }
           : undefined
       }
-      transition={{ duration: 0.18 }}
+      transition={{ duration: 0.18, ease: 'easeOut' }}
       style={{
-        background: paper ? 'var(--paper)' : 'var(--white)',
-        border: 'var(--border-thin)',
-        boxShadow: shadowMap[shadow],
-        borderRadius: '3px',
+        background: paper ? 'var(--surface-2)' : 'var(--surface)',
+        border: '1px solid rgba(255, 255, 255, 0.12)',
+        borderRadius: '6px',
         position: 'relative',
         padding: padding ?? undefined,
         cursor: onClick ? 'pointer' : 'default',

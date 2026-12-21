@@ -6,11 +6,11 @@ export const SOCIAL_LINKS = {
   phone: 'tel:+919398459542',
   phoneRaw: '+91-9398459542',
   leetcode: 'https://leetcode.com',
-  resume: '#',
+  resume: `${import.meta.env.BASE_URL}resume.pdf`,
 }
 
 export const PROFILE_INFO = {
-  fullName: 'HEMANTH NAGA VENKATA PHANIKUMAR',
+  fullName: 'Koppisetti Hemanth Naga Venkata PhaniKumar',
   name: 'Phani Kumar',
   shortName: 'Phani',
   title: 'B.Tech Information Technology Student | Software Developer',
@@ -19,6 +19,6 @@ export const PROFILE_INFO = {
   college: 'Sasi Institute of Technology & Engineering',
   batch: '2024–2028',
   degree: 'B.Tech Information Technology',
-  statement: 'I build software, AI systems, local speech tools, and creative digital experiences.',
+  statement: 'I build Linux systems, kernel tooling, native desktop apps, and full-stack web platforms.',
   status: 'Open for Opportunities & Collaborations ✨',
 }

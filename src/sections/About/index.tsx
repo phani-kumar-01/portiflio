@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
-import { SketchCard } from '@/components/ui/SketchCard'
-import { TapeStrip, Star4Point } from '@/components/ui/Doodles'
 import { getAssetUrl } from '@/utils/asset'
+import { PROFILE_INFO } from '@/config/socials'
 
 const WHAT_I_CARE_ABOUT = [
   'Building real projects instead of just studying theory',
@@ -15,195 +14,156 @@ export function AboutSection() {
   return (
     <section
       id="about"
+      className="dot-grid-dark"
       style={{
-        background: 'var(--paper-2)',
-        padding: 'clamp(80px, 12vh, 120px) 0',
-        borderTop: '1.5px solid var(--ink)',
-        borderBottom: '1.5px solid var(--ink)',
+        backgroundColor: '#080808',
+        padding: 'var(--section-pad) 0',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
         position: 'relative',
       }}
     >
-      <div style={{ position: 'absolute', top: '20px', right: '10%', opacity: 0.3 }} className="anim-float">
-        <Star4Point size={24} color="var(--ink)" />
-      </div>
-
       <div className="container">
-        {/* Section Header */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          style={{ marginBottom: '40px' }}
+          style={{ marginBottom: '48px' }}
         >
-          <div className="section-label">— ABOUT ME</div>
-          <h2 className="section-heading">About Phani</h2>
+          <div className="section-label">PROFILE</div>
+          <h2 className="section-heading">
+            ABOUT <span className="section-heading-red">PHANI</span>
+          </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-          {/* Main Statement Card (8 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Main Bio & Principles (8 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.45 }}
             className="lg:col-span-8 flex flex-col gap-6"
           >
-            <SketchCard
-              padding="clamp(28px, 4vw, 44px)"
-              rotate={-0.3}
-              shadow="md"
-            >
-              <div style={{ position: 'absolute', top: -11, left: 30, zIndex: 5 }}>
-                <TapeStrip width={90} height={20} angle={-3} color="rgba(254, 240, 138, 0.9)" />
-              </div>
-
+            <div className="studio-card" style={{ padding: 'clamp(28px, 4vw, 44px)', background: '#0b0b0b' }}>
               <p
                 style={{
-                  fontSize: 'clamp(20px, 2.3vw, 25px)',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(22px, 2.5vw, 30px)',
                   fontWeight: 600,
                   color: 'var(--ink)',
-                  lineHeight: 1.5,
-                  marginBottom: '20px',
-                  fontFamily: 'var(--font-sketch)',
+                  lineHeight: 1.32,
+                  marginBottom: '22px',
+                  letterSpacing: '-0.015em',
                 }}
               >
-                I am a B.Tech Information Technology student focused on building functional software, on-device AI tools, and creative digital experiences.
+                I am a B.Tech Information Technology student focused on building Linux systems, native desktop utilities, and full-stack web applications.
               </p>
 
-              <p
-                style={{
-                  fontSize: '15.5px',
-                  color: 'var(--ink-mid)',
-                  lineHeight: 1.75,
-                  marginBottom: '16px',
-                  fontFamily: 'var(--font-body)',
-                }}
-              >
+              <p style={{ fontSize: '15.5px', color: 'var(--ink-mid)', lineHeight: 1.75, marginBottom: '16px' }}>
                 I enjoy learning by building real projects, debugging complex edge cases under pressure, and understanding how systems operate beneath abstractions.
               </p>
 
-              <p
-                style={{
-                  fontSize: '15.5px',
-                  color: 'var(--ink-mid)',
-                  lineHeight: 1.75,
-                  fontFamily: 'var(--font-body)',
-                }}
-              >
-                My technical work centers around local AI inference (speech recognition & on-device LLMs), full-stack web applications (Java & Python), Linux environments, and 3D visual production.
+              <p style={{ fontSize: '15.5px', color: 'var(--ink-mid)', lineHeight: 1.75 }}>
+                My technical work centers around Linux kernel &amp; hardware tooling (C/C++), native desktop apps (Qt 6 / QML), full-stack web platforms (TypeScript &amp; Java), and 3D visual production.
               </p>
-            </SketchCard>
+            </div>
 
-            {/* "What I Care About" Card */}
-            <SketchCard padding="28px" shadow="sm" rotate={0.4}>
-              <div
-                style={{
-                  fontFamily: 'var(--font-sketch)',
-                  fontSize: '14px',
-                  fontWeight: 700,
-                  color: 'var(--ink-light)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  marginBottom: '14px',
-                }}
-              >
-                ✦ WHAT I CARE ABOUT
+            <div className="studio-card" style={{ padding: '28px 32px', background: '#0b0b0b' }}>
+              <div className="section-label" style={{ marginBottom: '18px' }}>
+                // WHAT I CARE ABOUT
               </div>
-              <ul className="flex flex-col gap-2.5 m-0 p-0" style={{ listStyle: 'none' }}>
+              <ul className="flex flex-col gap-3 m-0 p-0" style={{ listStyle: 'none' }}>
                 {WHAT_I_CARE_ABOUT.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span style={{ color: 'var(--yellow-dark)', fontWeight: 'bold' }}>✓</span>
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3"
+                    style={{
+                      paddingBottom: idx < WHAT_I_CARE_ABOUT.length - 1 ? '12px' : 0,
+                      borderBottom: idx < WHAT_I_CARE_ABOUT.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none',
+                    }}
+                  >
+                    <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--red)', marginTop: 8, flexShrink: 0 }} />
                     <span style={{ fontSize: '15px', color: 'var(--ink)', fontWeight: 500 }}>{item}</span>
                   </li>
                 ))}
               </ul>
-            </SketchCard>
+            </div>
           </motion.div>
 
-          {/* Education & Context Sidebar (4 cols) */}
+          {/* Portrait & Academic Spec Sidebar (4 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
             className="lg:col-span-4 flex flex-col gap-6"
           >
-            {/* Developer Polaroid Photo Card */}
-            <SketchCard rotate={1.2} padding="12px" shadow="md">
-              <div style={{ position: 'absolute', top: -10, right: 20, zIndex: 5 }}>
-                <TapeStrip width={70} height={18} angle={4} color="rgba(254, 240, 138, 0.9)" />
-              </div>
+            <div className="studio-card" style={{ padding: '12px', background: '#0b0b0b' }}>
               <div
                 style={{
                   borderRadius: '4px',
                   overflow: 'hidden',
-                  border: '1.5px solid var(--ink)',
-                  background: 'var(--white)',
-                  marginBottom: '10px',
+                  border: '1px solid rgba(255, 0, 0, 0.35)',
+                  background: '#000',
+                  marginBottom: '12px',
                 }}
               >
                 <img
                   src={getAssetUrl('/assets/profile/phani_avatar.png')}
                   alt="Phani Kumar - Developer Portrait"
-                  style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
+                  style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover', filter: 'contrast(1.06)' }}
                 />
               </div>
-              <div style={{ textAlign: 'center', fontFamily: 'var(--font-sketch)', fontSize: '14px', color: 'var(--ink-mid)' }}>
-                ✦ Phani @ Workspace
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 4px' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--red)', letterSpacing: '0.1em' }}>
+                  PHANI @ WORKSPACE
+                </span>
+                <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--red)' }} className="anim-pulse-red" />
               </div>
-            </SketchCard>
+            </div>
 
-            <SketchCard rotate={-0.4} padding="24px" shadow="sm">
-              <div
-                style={{
-                  fontFamily: 'var(--font-sketch)',
-                  fontSize: '14px',
-                  fontWeight: 700,
-                  color: 'var(--ink-light)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  marginBottom: '12px',
-                }}
-              >
+            <div className="studio-card" style={{ padding: '24px', background: '#0b0b0b' }}>
+              <div className="section-label" style={{ marginBottom: '14px' }}>
                 ACADEMIC PROFILE
               </div>
 
               <div style={{ marginBottom: '18px' }}>
-                <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '2px' }}>
-                  HEMANTH NAGA VENKATA PHANIKUMAR
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--ink-light)', letterSpacing: '0.08em', marginBottom: '4px' }}>
+                  {PROFILE_INFO.fullName}
                 </div>
-                <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--ink)', marginBottom: '2px' }}>
-                  B.Tech Information Technology
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 700, color: 'var(--ink)', marginBottom: '4px' }}>
+                  {PROFILE_INFO.degree}
                 </div>
-                <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--yellow-dark)', marginBottom: '4px' }}>
-                  Sasi Institute of Technology & Engineering
+                <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--red)', marginBottom: '4px' }}>
+                  {PROFILE_INFO.college}
                 </div>
-                <div style={{ fontSize: '13px', color: 'var(--ink-mid)' }}>
-                  Batch 2024–2028 · India
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--ink-mid)' }}>
+                  Batch {PROFILE_INFO.batch} · India
                 </div>
               </div>
 
-              <div style={{ borderTop: '1.5px dashed var(--ink-light)', paddingTop: '16px' }} className="flex flex-col gap-3">
+              <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '16px' }} className="flex flex-col gap-4">
                 <div>
-                  <div style={{ fontSize: '11px', color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--ink-light)', letterSpacing: '0.12em', marginBottom: '4px' }}>
                     DEVELOPMENT ENVIRONMENT
                   </div>
                   <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)' }}>
-                    Linux / Arch & Ubuntu
+                    Linux / Arch &amp; Ubuntu
                   </div>
                 </div>
 
                 <div>
-                  <div style={{ fontSize: '11px', color: 'var(--ink-light)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--ink-light)', letterSpacing: '0.12em', marginBottom: '4px' }}>
                     PRIMARY INTERESTS
                   </div>
                   <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)' }}>
-                    Local AI Speech · Enterprise Java · Linux Systems
+                    Linux Systems &amp; Drivers · Full-Stack Web · Native Desktop Apps
                   </div>
                 </div>
               </div>
-            </SketchCard>
+            </div>
           </motion.div>
         </div>
       </div>

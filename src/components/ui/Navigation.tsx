@@ -1,30 +1,31 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { InkUnderline } from '@/components/ui/Doodles'
 import { SOCIAL_LINKS, PROFILE_INFO } from '@/config/socials'
-import { getAssetUrl } from '@/utils/asset'
 
 const NAV_ITEMS = [
-  { label: 'Home',       id: 'home' },
-  { label: 'Projects',   id: 'projects' },
-  { label: 'About',      id: 'about' },
-  { label: 'Skills',     id: 'skills' },
-  { label: 'Experience', id: 'journey' },
-  { label: 'Media',      id: 'beyond' },
-  { label: 'Contact',    id: 'contact' },
+  { label: 'Home',     id: 'home' },
+  { label: 'Work',     id: 'projects' },
+  { label: 'About',    id: 'about' },
+  { label: 'Skills',   id: 'skills' },
+  { label: 'Journey',  id: 'journey' },
+  { label: 'Media',    id: 'beyond' },
+  { label: 'Contact',  id: 'contact' },
 ]
 
 export function Navigation() {
-  const [isOpen, setIsOpen]           = useState(false)
-  const [activeSection, setActive]    = useState('home')
-  const [scrolled, setScrolled]       = useState(false)
+  const [isOpen, setIsOpen]        = useState(false)
+  const [activeSection, setActive] = useState('home')
+  const [scrolled, setScrolled]    = useState(false)
   const navigate  = useNavigate()
   const location  = useLocation()
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40)
+      const isHomeRoute = location.pathname === '/'
+      const threshold = isHomeRoute ? window.innerHeight * 0.85 : 24
+      setScrolled(window.scrollY > threshold)
+
       const ids = NAV_ITEMS.map(n => n.id)
       const scrollPos = window.scrollY + window.innerHeight * 0.35
       for (let i = ids.length - 1; i >= 0; i--) {
@@ -35,16 +36,17 @@ export function Navigation() {
         }
       }
     }
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [location.pathname])
 
   const scrollTo = (id: string) => {
     setIsOpen(false)
     setActive(id)
     if (location.pathname !== '/') {
       navigate('/')
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 350)
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 300)
     } else {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
     }
@@ -52,185 +54,56 @@ export function Navigation() {
 
   return (
     <>
-      {/* ── Header ── */}
       <header
         style={{
           position: 'fixed',
           top: 0, left: 0, right: 0,
           zIndex: 8000,
-          padding: '12px clamp(16px, 4vw, 50px)',
+          padding: '14px clamp(18px, 3vw, 40px)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          background: scrolled ? 'rgba(248, 246, 241, 0.95)' : 'var(--paper)',
-          backdropFilter: scrolled ? 'blur(8px)' : 'none',
-          borderBottom: '1.5px solid var(--ink)',
-          transition: 'background 0.3s ease',
+          background: scrolled ? 'rgba(5, 5, 5, 0.92)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(12px)' : 'none',
+          borderBottom: scrolled ? '1px solid rgba(255, 0, 0, 0.25)' : '1px solid transparent',
+          transition: 'background 0.28s ease, border-color 0.28s ease, opacity 0.28s ease',
+          pointerEvents: scrolled || location.pathname !== '/' ? 'auto' : 'none',
+          opacity: scrolled || location.pathname !== '/' ? 1 : 0,
         }}
       >
-        {/* Logo box */}
-        <motion.button
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+        {/* Left: HOME / Brand */}
+        <button
           onClick={() => scrollTo('home')}
           style={{
             background: 'none',
             border: 'none',
             padding: 0,
             cursor: 'pointer',
+            fontFamily: 'var(--font-display)',
+            fontSize: '18px',
+            fontWeight: 700,
+            letterSpacing: '0.02em',
+            textTransform: 'uppercase',
+            color: 'var(--red)',
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
           }}
         >
-          <div
+          <span
             style={{
-              width: 42, height: 42,
-              border: 'var(--border-regular)',
-              boxShadow: 'var(--shadow-xs)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: '6px',
-              background: 'var(--white)',
-              overflow: 'hidden',
-              transition: 'box-shadow 0.15s ease, transform 0.15s ease',
+              width: 8,
+              height: 8,
+              borderRadius: '50%',
+              background: 'var(--red)',
+              display: 'inline-block',
             }}
-            onMouseEnter={e => {
-              (e.currentTarget as HTMLDivElement).style.boxShadow = 'var(--shadow-sm)'
-              ;(e.currentTarget as HTMLDivElement).style.transform = 'translate(-1px,-1px)'
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLDivElement).style.boxShadow = 'var(--shadow-xs)'
-              ;(e.currentTarget as HTMLDivElement).style.transform = 'translate(0,0)'
-            }}
-          >
-            <img
-              src={getAssetUrl('/assets/brand/phani_brand_logo.png')}
-              alt="Phani Kumar Logo"
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', textAlign: 'left' }}>
-            <span style={{ fontFamily: 'var(--font-sketch)', fontSize: '18px', fontWeight: 800, color: 'var(--ink)', lineHeight: 1.1 }}>
-              Phani<span style={{ color: 'var(--yellow-dark)' }}>.dev</span>
-            </span>
-            <span style={{ fontSize: '10px', fontWeight: 600, color: 'var(--ink-light)', letterSpacing: '0.04em' }}>
-              Sasi IT · 2024–2028
-            </span>
-          </div>
-        </motion.button>
+          />
+          PHANI.DEV
+        </button>
 
-        {/* Desktop nav + Action Links */}
-        <div className="hidden lg:flex items-center gap-6">
-          <nav className="flex items-center gap-6">
-            {NAV_ITEMS.map((item, idx) => {
-              const isActive = activeSection === item.id
-              return (
-                <motion.button
-                  key={item.id}
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.04 * idx }}
-                  onClick={() => scrollTo(item.id)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    fontFamily: 'var(--font-nav)',
-                    fontSize: '20px',
-                    fontWeight: isActive ? 700 : 600,
-                    color: isActive ? 'var(--ink)' : 'var(--ink-mid)',
-                    padding: '2px 4px',
-                    position: 'relative',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: '0px',
-                    lineHeight: 1.1,
-                  }}
-                >
-                  {item.label}
-                  {isActive && (
-                    <motion.div layoutId="nav-underline" transition={{ type: 'spring', stiffness: 400, damping: 30 }}>
-                      <InkUnderline width={item.label.length * 8} color="var(--yellow)" thickness={3.5} />
-                    </motion.div>
-                  )}
-                </motion.button>
-              )
-            })}
-          </nav>
-
-          <div style={{ height: '20px', width: '1px', background: 'var(--ink-light)', opacity: 0.5 }} />
-
-          {/* Action Links & Resume CTA */}
-          <div className="flex items-center gap-2">
-            <a
-              href={SOCIAL_LINKS.resume}
-              target="_blank"
-              rel="noreferrer"
-              title="Download Resume"
-              style={{
-                fontSize: '13px',
-                fontWeight: 700,
-                fontFamily: 'var(--font-sketch)',
-                padding: '4px 12px',
-                border: '1.5px solid var(--ink)',
-                borderRadius: '3px',
-                background: 'var(--yellow)',
-                color: 'var(--ink)',
-                boxShadow: '2px 2px 0px var(--ink)',
-                textDecoration: 'none',
-              }}
-            >
-              📄 Resume ↗
-            </a>
-            <a
-              href={SOCIAL_LINKS.github}
-              target="_blank"
-              rel="noreferrer"
-              title="GitHub Profile"
-              style={{
-                fontSize: '12px',
-                fontWeight: 700,
-                fontFamily: 'var(--font-sketch)',
-                padding: '4px 10px',
-                border: '1.5px solid var(--ink)',
-                borderRadius: '3px',
-                background: 'var(--white)',
-                color: 'var(--ink)',
-                boxShadow: '2px 2px 0px var(--ink)',
-                textDecoration: 'none',
-              }}
-            >
-              GitHub ↗
-            </a>
-            <a
-              href={SOCIAL_LINKS.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              title="LinkedIn Profile"
-              style={{
-                fontSize: '12px',
-                fontWeight: 700,
-                fontFamily: 'var(--font-sketch)',
-                padding: '4px 10px',
-                border: '1.5px solid var(--ink)',
-                borderRadius: '3px',
-                background: 'var(--yellow-bg)',
-                color: 'var(--ink)',
-                boxShadow: '2px 2px 0px var(--ink)',
-                textDecoration: 'none',
-              }}
-            >
-              LinkedIn ↗
-            </a>
-          </div>
-        </div>
-
-        {/* Medium Screen Desktop Nav (without social pills) */}
-        <nav className="hidden md:flex lg:hidden items-center gap-5">
+        {/* Center Nav */}
+        <nav className="hidden lg:flex items-center gap-6">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id
             return (
@@ -241,19 +114,82 @@ export function Navigation() {
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  fontFamily: 'var(--font-nav)',
-                  fontSize: '19px',
-                  fontWeight: isActive ? 700 : 600,
-                  color: isActive ? 'var(--ink)' : 'var(--ink-mid)',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '11.5px',
+                  fontWeight: isActive ? 700 : 500,
+                  letterSpacing: '0.12em',
+                  textTransform: 'uppercase',
+                  color: isActive ? 'var(--red)' : 'var(--ink-mid)',
+                  padding: '4px 0',
+                  position: 'relative',
+                  transition: 'color 0.18s ease',
                 }}
               >
                 {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="studio-nav-dot"
+                    style={{
+                      position: 'absolute',
+                      bottom: -2,
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      width: 4,
+                      height: 4,
+                      borderRadius: '50%',
+                      background: 'var(--red)',
+                    }}
+                  />
+                )}
               </button>
             )
           })}
         </nav>
 
-        {/* Mobile hamburger */}
+        {/* Right: Circular Red Action Badges (GH / IN / CV) */}
+        <div className="hidden md:flex items-center gap-2">
+          {[
+            { label: 'GH', href: SOCIAL_LINKS.github, title: 'GitHub Profile' },
+            { label: 'IN', href: SOCIAL_LINKS.linkedin, title: 'LinkedIn Profile' },
+            { label: 'CV', href: SOCIAL_LINKS.resume, title: 'Resume' },
+          ].map((btn) => (
+            <a
+              key={btn.label}
+              href={btn.href}
+              target="_blank"
+              rel="noreferrer"
+              title={btn.title}
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: '50%',
+                background: 'var(--red)',
+                color: '#050505',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontFamily: 'var(--font-display)',
+                fontSize: '12px',
+                fontWeight: 700,
+                textDecoration: 'none',
+                letterSpacing: '0.02em',
+                transition: 'transform 0.18s ease, background 0.18s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = '#ffffff'
+                e.currentTarget.style.transform = 'scale(1.08)'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'var(--red)'
+                e.currentTarget.style.transform = 'scale(1)'
+              }}
+            >
+              {btn.label}
+            </a>
+          ))}
+        </div>
+
+        {/* Mobile Hamburger */}
         <button
           className="md:hidden"
           onClick={() => setIsOpen(p => !p)}
@@ -262,24 +198,52 @@ export function Navigation() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            width: 42, height: 42,
-            border: 'var(--border-thin)',
-            boxShadow: 'var(--shadow-xs)',
-            background: 'var(--white)',
-            borderRadius: '3px',
+            width: 38,
+            height: 38,
+            border: '1px solid var(--red)',
+            background: '#050505',
+            borderRadius: '6px',
             cursor: 'pointer',
             flexDirection: 'column',
             gap: '5px',
-            padding: '10px',
           }}
         >
-          <span style={{ width: 18, height: 2, background: 'var(--ink)', borderRadius: 1, display: 'block', transition: 'all 0.2s', transform: isOpen ? 'rotate(45deg) translate(5px, 5px)' : 'none' }} />
-          <span style={{ width: 18, height: 2, background: 'var(--ink)', borderRadius: 1, display: 'block', transition: 'all 0.2s', opacity: isOpen ? 0 : 1 }} />
-          <span style={{ width: 18, height: 2, background: 'var(--ink)', borderRadius: 1, display: 'block', transition: 'all 0.2s', transform: isOpen ? 'rotate(-45deg) translate(5px, -5px)' : 'none' }} />
+          <span style={{ width: 16, height: 1.5, background: 'var(--red)', display: 'block', transition: 'all 0.2s', transform: isOpen ? 'rotate(45deg) translate(4px, 5px)' : 'none' }} />
+          <span style={{ width: 16, height: 1.5, background: 'var(--red)', display: 'block', transition: 'all 0.2s', opacity: isOpen ? 0 : 1 }} />
+          <span style={{ width: 16, height: 1.5, background: 'var(--red)', display: 'block', transition: 'all 0.2s', transform: isOpen ? 'rotate(-45deg) translate(4px, -5px)' : 'none' }} />
         </button>
       </header>
 
-      {/* ── Mobile Drawer ── */}
+      {/* Mobile floating menu trigger when on top of red hero */}
+      {!scrolled && location.pathname === '/' && (
+        <button
+          className="md:hidden"
+          onClick={() => setIsOpen(p => !p)}
+          aria-label="Open menu"
+          style={{
+            position: 'fixed',
+            top: 14,
+            right: 16,
+            zIndex: 8100,
+            width: 38,
+            height: 38,
+            borderRadius: '6px',
+            background: '#050505',
+            border: 'none',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 5,
+            cursor: 'pointer',
+          }}
+        >
+          <span style={{ width: 16, height: 1.5, background: 'var(--red)', display: 'block' }} />
+          <span style={{ width: 16, height: 1.5, background: 'var(--red)', display: 'block' }} />
+        </button>
+      )}
+
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -287,120 +251,82 @@ export function Navigation() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ duration: 0.28, ease: 'easeInOut' }}
+            className="dot-grid-dark"
             style={{
               position: 'fixed',
               inset: 0,
-              background: 'var(--paper)',
-              zIndex: 7900,
-              padding: '76px 28px 32px',
+              background: '#050505',
+              zIndex: 8200,
+              padding: '28px 28px 36px',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              borderLeft: '2px solid var(--ink)',
+              borderLeft: '1px solid var(--red)',
               overflowY: 'auto',
             }}
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              <div style={{ fontFamily: 'var(--font-sketch)', fontSize: '14px', color: 'var(--ink-light)', marginBottom: '16px' }}>
-                — navigation
-              </div>
-              {NAV_ITEMS.map((item, idx) => (
-                <motion.button
-                  key={item.id}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.05 }}
-                  onClick={() => scrollTo(item.id)}
+            <div>
+              <div className="flex items-center justify-between mb-10">
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 700, color: 'var(--red)' }}>
+                  PHANI.DEV
+                </span>
+                <button
+                  onClick={() => setIsOpen(false)}
                   style={{
-                    background: 'none',
-                    border: 'none',
-                    textAlign: 'left',
-                    fontFamily: 'var(--font-sketch)',
-                    fontSize: '32px',
-                    fontWeight: 700,
-                    color: activeSection === item.id ? 'var(--ink)' : 'var(--ink-mid)',
-                    padding: '6px 0',
+                    width: 36,
+                    height: 36,
+                    borderRadius: '50%',
+                    border: '1px solid var(--red)',
+                    background: 'transparent',
+                    color: 'var(--red)',
+                    fontSize: '18px',
                     cursor: 'pointer',
-                    borderBottom: activeSection === item.id ? '2px solid var(--yellow)' : '1px solid transparent',
                   }}
                 >
-                  {item.label}
-                </motion.button>
-              ))}
+                  ×
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-1">
+                {NAV_ITEMS.map((item, idx) => (
+                  <motion.button
+                    key={item.id}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.04 }}
+                    onClick={() => scrollTo(item.id)}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      borderBottom: '1px solid rgba(255,255,255,0.08)',
+                      textAlign: 'left',
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '32px',
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      letterSpacing: '-0.02em',
+                      color: activeSection === item.id ? 'var(--red)' : 'var(--ink)',
+                      padding: '10px 0',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {item.label}
+                  </motion.button>
+                ))}
+              </div>
             </div>
 
-            <div style={{ borderTop: '1.5px solid var(--ink)', paddingTop: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ fontFamily: 'var(--font-sketch)', fontSize: '16px', fontWeight: 700, color: 'var(--ink)' }}>
+            <div style={{ borderTop: '1px solid rgba(255,0,0,0.3)', paddingTop: '20px' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '15px', fontWeight: 700, color: 'var(--ink)', marginBottom: '4px' }}>
                 {PROFILE_INFO.fullName}
               </div>
-              <div style={{ fontSize: '12.5px', color: 'var(--ink-mid)' }}>
-                🎓 {PROFILE_INFO.college} ({PROFILE_INFO.batch})
+              <div style={{ fontSize: '12px', color: 'var(--ink-mid)', marginBottom: '12px' }}>
+                {PROFILE_INFO.college} ({PROFILE_INFO.batch}) · {PROFILE_INFO.location}
               </div>
-              <div style={{ fontSize: '12.5px', color: 'var(--ink-mid)' }}>
-                📍 India · 📞 {SOCIAL_LINKS.phoneRaw}
-              </div>
-              <div style={{ fontSize: '12px', color: 'var(--ink-mid)', wordBreak: 'break-all' }}>
-                ✉️ {SOCIAL_LINKS.emailRaw}
-              </div>
-
-              <div className="flex gap-2 mt-2 flex-wrap">
-                <a
-                  href={SOCIAL_LINKS.resume}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    fontFamily: 'var(--font-sketch)',
-                    padding: '4px 10px',
-                    border: '1.5px solid var(--ink)',
-                    borderRadius: '3px',
-                    background: 'var(--yellow)',
-                    color: 'var(--ink)',
-                    boxShadow: '2px 2px 0px var(--ink)',
-                    textDecoration: 'none',
-                  }}
-                >
-                  📄 Resume ↗
-                </a>
-                <a
-                  href={SOCIAL_LINKS.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    fontFamily: 'var(--font-sketch)',
-                    padding: '4px 10px',
-                    border: '1.5px solid var(--ink)',
-                    borderRadius: '3px',
-                    background: 'var(--white)',
-                    color: 'var(--ink)',
-                    boxShadow: '2px 2px 0px var(--ink)',
-                    textDecoration: 'none',
-                  }}
-                >
-                  GitHub ↗
-                </a>
-                <a
-                  href={SOCIAL_LINKS.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    fontFamily: 'var(--font-sketch)',
-                    padding: '4px 10px',
-                    border: '1.5px solid var(--ink)',
-                    borderRadius: '3px',
-                    background: 'var(--yellow)',
-                    color: 'var(--ink)',
-                    boxShadow: '2px 2px 0px var(--ink)',
-                    textDecoration: 'none',
-                  }}
-                >
-                  LinkedIn ↗
-                </a>
+              <div className="flex gap-2">
+                <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer" className="sketch-btn sketch-btn-primary" style={{ padding: '7px 14px' }}>GH ↗</a>
+                <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer" className="sketch-btn" style={{ padding: '7px 14px' }}>IN ↗</a>
+                <a href={SOCIAL_LINKS.resume} target="_blank" rel="noreferrer" className="sketch-btn" style={{ padding: '7px 14px' }}>CV ↗</a>
               </div>
             </div>
           </motion.div>
